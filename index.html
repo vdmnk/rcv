@@ -1,0 +1,2683 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manejo Cardiometabólico</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='5.5' fill='%231e3a5f'/><path d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z' fill='%23f4efe6'/><path d='M5.6 11H9l1.5-3.4 2.3 6.4L15 9.8l.8 1.2H18.4' fill='none' stroke='%231e3a5f' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Hanken+Grotesk:wght@300..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#f4efe6; --bg-card:#fbf8f2; --bg-card-alt:#f0e9dc;
+  --line:#d9d0bc; --line-strong:#b8ac90;
+  --ink:#1a1d23; --ink-soft:#5c5f66; --ink-faint:#8a8d93;
+  --accent:#1e3a5f; --accent-soft:#2c5282; --accent-dm2:#2f6a60;
+  --level-1:#4a6b3a; --level-2:#b87333; --level-3:#b84a1f; --level-4:#8a2525; --level-5:#3e1622;
+  --level-1-bg:#e8ecd9; --level-2-bg:#f5e6cc; --level-3-bg:#f5dfd1; --level-4-bg:#e8cccc;
+  --shadow-sm:0 1px 2px rgba(26,29,35,0.06);
+  --shadow-md:0 4px 12px rgba(26,29,35,0.08);
+  --shadow-lg:0 12px 32px rgba(26,29,35,0.12);
+  --font-display:'Fraunces',Georgia,serif;
+  --font-body:'Hanken Grotesk',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --font-mono:'JetBrains Mono','SF Mono',Monaco,'Courier New',monospace;
+  /* easing (impeccable) */
+  --ease-out-quart:cubic-bezier(0.25,1,0.5,1);
+  --ease-out-expo:cubic-bezier(0.16,1,0.3,1);
+  /* aliases usados em regras herdadas */
+  --ui:var(--font-body); --mono:var(--font-mono);
+  --paper:var(--bg-card); --paper-2:var(--bg-card-alt);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-body);background:var(--bg);color:var(--ink);
+  line-height:1.55;font-size:15px;font-feature-settings:"ss01","cv11";
+  background-image:
+    radial-gradient(ellipse at top left,rgba(30,58,95,0.04) 0%,transparent 50%),
+    radial-gradient(ellipse at bottom right,rgba(184,115,51,0.04) 0%,transparent 50%);
+  min-height:100vh;
+}
+
+/* HEADER */
+.header{border-bottom:1px solid var(--line);background:var(--bg-card);padding:24px 0 20px;position:relative}
+.header::after{content:'';position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);width:80px;height:3px;background:var(--accent)}
+.header-inner{max-width:1320px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.header-title{font-family:var(--font-display);font-size:clamp(26px,4vw,40px);font-weight:500;letter-spacing:-0.02em;line-height:1.05;color:var(--ink);font-variation-settings:"opsz" 72,"SOFT" 30}
+.header-title em{font-style:italic;font-weight:400;color:var(--accent);font-variation-settings:"opsz" 72,"SOFT" 100}
+.header-sub{font-size:13px;color:var(--ink-soft);margin-top:6px;letter-spacing:0.02em}
+.header-sub strong{font-weight:500;color:var(--ink)}
+.header-actions{display:flex;gap:8px}
+
+/* WRAPPER */
+.wrapper{max-width:920px;margin:0 auto;padding:28px 24px 8px;display:flex;flex-direction:column;gap:20px}
+.main-col{display:flex;flex-direction:column;gap:20px}
+
+/* SECTIONS */
+.section{background:var(--bg-card);border:1px solid var(--line);border-radius:2px;padding:22px;box-shadow:var(--shadow-sm)}
+.section.disabled{opacity:0.55}
+.tag{display:inline-block;vertical-align:middle;padding:2px 7px;background:var(--bg-card-alt);border-radius:3px;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+.tag-dlp{background:rgba(184,115,51,0.12);color:var(--level-2)}
+.tag-both{background:rgba(74,107,58,0.13);color:var(--level-1)}
+.tag-dm2{background:rgba(47,106,96,0.14);color:var(--accent-dm2)}
+.section-title .tag{margin-left:10px;font-size:10px;position:relative;top:-3px}
+.section-title{font-family:var(--font-display);font-size:22px;font-weight:500;letter-spacing:-0.01em;line-height:1.15;color:var(--ink);font-variation-settings:"opsz" 48,"SOFT" 30;margin-bottom:4px}
+.section-title em{font-style:italic;font-weight:400;color:var(--accent);font-variation-settings:"opsz" 48,"SOFT" 100}
+.section-desc{font-size:13px;color:var(--ink-soft);margin-bottom:18px;line-height:1.5}
+
+/* FORM */
+.field{margin-bottom:14px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+label.label{display:block;font-size:12px;color:var(--ink-soft);margin-bottom:4px;font-weight:500;letter-spacing:0.01em}
+.label-hint{font-size:11px;color:var(--ink-faint);font-weight:400;margin-left:4px}
+input[type="number"],input[type="text"],select{
+  width:100%;padding:8px 10px;border:1px solid var(--line-strong);border-radius:2px;
+  background:var(--bg);font-family:var(--font-body);font-size:14px;color:var(--ink);
+  transition:border-color 0.15s,background 0.15s;
+}
+input[type="number"]:focus,input[type="text"]:focus,select:focus{outline:none;border-color:var(--accent);background:#fff}
+input::placeholder{color:var(--ink-faint)}
+
+/* CHOICE BUTTONS */
+.choice-group{display:flex;gap:8px;flex-wrap:wrap}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.choice label{display:inline-block;padding:6px 14px;border:1px solid var(--line-strong);border-radius:2px;background:var(--bg);font-size:13px;color:var(--ink-soft);cursor:pointer;transition:all 0.15s;font-family:var(--font-body)}
+.choice input:checked + label{background:var(--accent);color:#fff;border-color:var(--accent)}
+.choice label:hover{border-color:var(--accent-soft);color:var(--ink)}
+
+/* CHECK LIST */
+.check-list{display:flex;flex-direction:column;gap:6px}
+.check-item{display:flex;align-items:flex-start;gap:8px;cursor:pointer;padding:6px 0;font-size:13.5px;color:var(--ink)}
+.check-item input{margin-top:3px;cursor:pointer;accent-color:var(--accent)}
+.check-item-sub{font-size:11.5px;color:var(--ink-faint);margin-top:1px}
+
+.subsection{border-top:1px dashed var(--line);margin-top:16px;padding-top:14px}
+.subsection-label{font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.12em;color:var(--ink-faint);text-transform:uppercase;margin-bottom:8px}
+
+.hidden{display:none !important}
+
+/* MED LIST */
+.btn-add{background:none;border:1px dashed var(--line-strong);color:var(--ink-soft);padding:7px 12px;font-size:12.5px;cursor:pointer;font-family:var(--font-body);border-radius:2px;transition:all 0.15s}
+.btn-add:hover{border-color:var(--accent);color:var(--accent)}
+
+/* RENAL GRID — submódulo DM */
+.renal-grid{display:grid;grid-template-columns:140px repeat(3,1fr);gap:2px;background:var(--line);border:1px solid var(--line);border-radius:2px;overflow:hidden;margin-top:8px}
+.renal-grid .head{background:var(--bg-card-alt);font-family:var(--font-mono);font-size:10.5px;color:var(--ink-soft);padding:8px 6px;text-align:center;text-transform:uppercase;letter-spacing:0.05em;line-height:1.3}
+.renal-grid .row-label{background:var(--bg-card-alt);font-size:12px;font-weight:500;color:var(--ink);padding:8px 10px;display:flex;align-items:center}
+.renal-cell{background:var(--bg-card);padding:10px 6px;text-align:center;font-size:11.5px;cursor:default;transition:background 0.15s;line-height:1.3}
+.renal-cell.cat-alto{background:var(--level-2-bg);color:var(--level-3)}
+.renal-cell.cat-muito_alto{background:var(--level-4-bg);color:var(--level-4)}
+.renal-cell.cat-none{color:var(--ink-faint);font-style:italic}
+.renal-cell.selected{outline:2px solid var(--accent);outline-offset:-2px;font-weight:500}
+
+/* SIDEBAR */
+.results-wrap{max-width:1320px;margin:0 auto;padding:4px 24px 8px;display:flex;flex-direction:column;gap:16px}
+.results-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+/* overdrive — revelação encenada (entrada escalonada) + métricas vivas (pulso ao mudar) */
+@keyframes cardRise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.results-row .result-card{animation:cardRise .55s var(--ease-out-expo) both}
+.results-row .result-card:nth-child(2){animation-delay:.09s}
+.results-row .result-card:nth-child(3){animation-delay:.18s}
+@keyframes pulseFlash{from{background:color-mix(in srgb,var(--accent) 15%,transparent)}to{background:transparent}}
+.summary-cell.sc-pulse{animation:pulseFlash .9s var(--ease-out-quart)}
+@media (prefers-reduced-motion:reduce){.results-row .result-card{animation:none}.summary-cell.sc-pulse{animation:none}}
+/* barra-resumo fixa: bate o olho enquanto preenche */
+.summary-bar{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg-card) 88%,transparent);backdrop-filter:saturate(1.3) blur(10px);-webkit-backdrop-filter:saturate(1.3) blur(10px);border-bottom:1px solid var(--line)}
+.summary-inner{max-width:1320px;margin:0 auto;padding:6px 24px;display:flex;align-items:center;flex-wrap:wrap;font-size:12px;line-height:1.4}
+.summary-cell{display:inline-flex;align-items:baseline;gap:6px;padding:1px 16px;white-space:nowrap}
+.summary-cell:first-child{padding-left:0}
+.summary-cell + .summary-cell{border-left:1px solid var(--line)}
+.summary-cell[data-diretriz="has"]{--c:var(--accent)}
+.summary-cell[data-diretriz="dlp"]{--c:var(--level-2)}
+.summary-cell[data-diretriz="dm2"]{--c:var(--accent-dm2)}
+.summary-cell .sc-tag{font-family:var(--font-mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--c);font-weight:700}
+.summary-cell .sc-head{font-weight:600;color:var(--ink)}
+.summary-cell .sc-sub{color:var(--ink-soft)}
+.fr-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;align-items:start}
+.fr-grid .check-item{padding:3px 0}
+.fr-grid .subsection{margin-top:10px;padding-top:0;border-top:none}
+.fr-full{grid-column:1 / -1;margin-top:6px}
+.fr-full .check-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 14px}
+@media (max-width:820px){.fr-grid{grid-template-columns:1fr}}
+.result-card{background:var(--bg-card);border:1px solid var(--line);border-radius:2px;box-shadow:var(--shadow-md);overflow:hidden}
+.result-card[data-diretriz="has"]{border-top:2px solid var(--accent)}
+.result-card[data-diretriz="has"] .result-diretriz{color:var(--accent)}
+.result-card[data-diretriz="dlp"]{border-top:2px solid var(--level-2)}
+.result-card[data-diretriz="dlp"] .result-diretriz{color:var(--level-2)}
+.result-card[data-diretriz="dm2"]{border-top:2px solid var(--accent-dm2)}
+.result-card[data-diretriz="dm2"] .result-diretriz{color:var(--accent-dm2)}
+.result-header{padding:14px 16px;border-bottom:1px solid var(--line);background:var(--bg-card-alt)}
+.result-diretriz{font-family:var(--font-mono);font-size:9.5px;letter-spacing:0.14em;color:var(--ink-faint);text-transform:uppercase}
+.result-label{font-family:var(--font-display);font-size:18px;font-weight:500;line-height:1.2;font-variation-settings:"opsz" 36,"SOFT" 30;margin-top:2px}
+.result-label em{font-style:italic;font-weight:400;color:var(--accent);font-variation-settings:"opsz" 36,"SOFT" 100}
+.result-cat-line{font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);margin-top:5px;letter-spacing:0.02em}
+
+.cat-badge{display:inline-block;padding:2px 8px;border-radius:2px;font-size:10.5px;font-family:var(--font-mono);letter-spacing:0.08em;text-transform:uppercase;margin-right:6px}
+.cat-baixo{background:var(--level-1-bg);color:var(--level-1)}
+.cat-limitrofe{background:var(--level-2-bg);color:#8a5316}
+.cat-intermediario{background:var(--level-2-bg);color:var(--level-3)}
+.cat-alto{background:var(--level-3-bg);color:var(--level-3)}
+.cat-muito_alto{background:var(--level-4-bg);color:var(--level-4)}
+.cat-extremo{background:var(--level-5);color:#fff}
+.cat-indef{background:var(--bg-card-alt);color:var(--ink-faint)}
+
+.result-section{padding:12px 16px;border-bottom:1px solid var(--line)}
+.result-section:last-child{border-bottom:none}
+.result-section-title{font-family:var(--font-mono);font-size:10px;letter-spacing:0.14em;color:var(--ink-faint);text-transform:uppercase;margin-bottom:6px}
+.result-decision{font-size:13px;color:var(--ink);line-height:1.45}
+.result-decision strong{font-weight:600;color:var(--accent)}
+.result-meta{font-family:var(--font-mono);font-size:12.5px;color:var(--ink-soft)}
+.result-meta strong{color:var(--ink);font-weight:500}
+.action-card{background:var(--bg-card-alt);border:1px solid var(--line);border-radius:6px;padding:9px 11px;margin-top:8px;font-size:12.5px;line-height:1.4}
+.action-card .action-title{color:var(--accent)}
+.action-card .action-title{font-family:var(--font-mono);font-size:9.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:3px}
+.action-card .action-med{font-weight:500;color:var(--ink);font-size:13px}
+.action-card .action-note{font-size:11.5px;color:var(--ink-soft);margin-top:4px;font-style:italic;line-height:1.35}
+
+.justif-list{font-size:12px;color:var(--ink-soft);line-height:1.45;padding-left:8px;list-style:none}
+.justif-list li{position:relative;padding-left:10px;margin-bottom:2px}
+.justif-list li::before{content:'·';position:absolute;left:-2px;color:var(--ink-faint);font-weight:bold}
+
+.prevent-display{font-family:var(--font-mono);font-size:12.5px;color:var(--ink-soft)}
+.prevent-display strong{color:var(--ink);font-weight:500;font-size:14px}
+
+/* OUTPUT */
+.output-section{max-width:1320px;margin:0 auto;padding:0 24px 24px}
+.output-block{background:var(--bg-card);border:1px solid var(--line);border-radius:2px;padding:16px;margin-bottom:12px;display:block}
+.output-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.output-label{font-family:var(--font-mono);font-size:11px;letter-spacing:0.14em;color:var(--ink-faint);text-transform:uppercase}
+.btn-copy{background:var(--accent);color:#fff;border:none;padding:6px 14px;border-radius:2px;font-family:var(--font-body);font-size:12px;cursor:pointer;letter-spacing:0.02em;transition:background 0.15s}
+.btn-copy:hover{background:var(--accent-soft)}
+.btn-copy.btn-secondary{background:var(--bg-card-alt);color:var(--ink);border:1px solid var(--line-strong)}
+.btn-copy.btn-secondary:hover{background:var(--bg-card)}
+.output-pre{font-family:var(--font-mono);font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:2px;padding:12px;white-space:pre-wrap;word-wrap:break-word;color:var(--ink);line-height:1.55;min-height:60px}
+
+/* FOOTER */
+.footer{max-width:1320px;margin:0 auto;padding:20px 24px 40px;border-top:1px dashed var(--line);text-align:center}
+.footer-text{font-family:var(--font-mono);font-size:10.5px;color:var(--ink-faint);letter-spacing:0.08em;line-height:1.6}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:2px;font-size:13px;box-shadow:var(--shadow-lg);transition:transform 0.2s;z-index:1000}
+.toast.visible{transform:translateX(-50%) translateY(0)}
+
+/* INFO/WARN BOXES */
+.warn-box{background:var(--level-3-bg);border:1px solid color-mix(in srgb,var(--level-3) 38%,transparent);border-radius:6px;padding:9px 12px;margin-top:10px;font-size:12.5px;color:var(--level-3);line-height:1.45}
+
+details{margin-top:8px}
+details summary{cursor:pointer;font-size:12px;color:var(--ink-soft);user-select:none;padding:4px 0}
+details summary:hover{color:var(--accent)}
+details[open] summary{color:var(--accent);margin-bottom:6px}
+details .det-body{font-size:12px;color:var(--ink-soft);line-height:1.5;padding-left:14px;border-left:1px solid var(--line)}
+
+/* RESPONSIVE */
+@media (max-width:1000px){
+  .results-row{grid-template-columns:1fr}
+  .summary-bar{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .field-row,.field-row-3{grid-template-columns:1fr}
+  .renal-grid{grid-template-columns:90px repeat(3,1fr);font-size:11px}
+  .header-inner{padding:0 16px}
+  .wrapper,.output-section,.footer{padding-left:16px;padding-right:16px}
+}
+@media print{
+  .summary-bar{display:none}
+  .results-row{grid-template-columns:1fr 1fr 1fr}
+  .btn-copy,.btn-add,.no-print{display:none}
+  .output-block{display:block !important}
+  body{background:#fff}
+  .section,.result-card,.output-block{box-shadow:none;break-inside:avoid}
+}
+
+/* Sanity panel */
+.sanity-panel{
+  background:#fef7e0;border:1px solid #e6c965;
+  border-radius:6px;padding:10px 14px;margin-bottom:14px;
+  font-family:var(--ui);font-size:13px;line-height:1.5;color:#5a4500;
+}
+.sanity-panel.error{background:#fde8e8;border-color:#e6a3a3;border-left-color:#b03333;color:#6a1f1f}
+.sanity-panel .sanity-title{font-weight:600;margin-bottom:6px;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.sanity-panel ul{margin:0;padding-left:18px}
+.sanity-panel li{margin-bottom:3px}
+
+/* Botão Por quê? */
+.result-section-title{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.btn-explica{
+  font-family:var(--ui);font-size:10px;letter-spacing:.05em;
+  padding:3px 8px;background:transparent;border:1px solid var(--line);
+  border-radius:4px;cursor:pointer;color:var(--ink-soft);
+  text-transform:uppercase;font-weight:600;
+}
+.btn-explica:hover{background:var(--paper-2);color:var(--ink);border-color:var(--accent)}
+
+/* Caixa de explicação */
+.explica-box{
+  margin-top:10px;padding:10px 12px;background:var(--paper-2);
+  border:1px solid var(--line);border-radius:6px;
+  font-family:var(--ui);font-size:12px;line-height:1.5;color:var(--ink-soft);
+}
+.explica-box .explica-titulo{font-weight:600;color:var(--ink);margin-bottom:6px;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+.explica-box ul{margin:0;padding-left:16px}
+.explica-box li{margin-bottom:4px}
+.explica-box .ref{color:var(--ink-faint);font-style:italic;font-size:11px}
+
+/* Outputs editáveis */
+.output-edit{
+  width:100%;box-sizing:border-box;
+  font-family:var(--mono);font-size:13px;line-height:1.55;color:var(--ink);
+  background:var(--paper);border:1px solid var(--line);border-radius:6px;
+  padding:14px 16px;resize:vertical;min-height:80px;
+  white-space:pre-wrap;word-break:break-word;
+}
+.output-edit:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px rgba(196,138,75,0.15)}
+.edit-hint{font-size:10px;font-weight:400;color:var(--ink-faint);font-style:italic;margin-left:8px;text-transform:none;letter-spacing:0}
+
+/* Auto-tick visual hint */
+.auto-ticked{position:relative}
+.auto-ticked::after{
+  content:'auto';position:absolute;top:-3px;right:-2px;
+  font-size:9px;background:var(--accent);color:#fff;
+  padding:1px 4px;border-radius:3px;letter-spacing:.04em;
+  font-family:var(--ui);font-weight:600;
+}
+
+/* Etiquetas de via de acesso (skill disponibilidade-mfc) */
+.via{font-family:var(--mono);font-size:9px;letter-spacing:.05em;padding:1px 5px;border-radius:2px;text-transform:uppercase;font-weight:600;white-space:nowrap;vertical-align:middle}
+.via-u{background:var(--level-1-bg);color:var(--level-1)}
+.via-fp{background:rgba(30,58,95,0.10);color:var(--accent)}
+.via-lme{background:var(--level-2-bg);color:var(--level-2)}
+/* quando a opção (radio) está selecionada, manter as etiquetas legíveis sobre o fundo escuro */
+.choice input:checked + label .via{background:#fff}
+
+/* meta de LDL em destaque (card de dislipidemia) */
+.ldl-target{display:flex;align-items:baseline;gap:8px;padding:8px 12px;background:var(--bg-card-alt);border:1px solid var(--line);border-radius:6px}
+.ldl-target-label{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint)}
+.ldl-target-value{font-family:var(--font-display);font-size:30px;font-weight:600;color:var(--accent);line-height:1;font-variation-settings:"opsz" 40}
+.ldl-target-unit{font-size:11px;color:var(--ink-faint)}
+.meta-secondary{font-size:11.5px;color:var(--ink-soft);margin-top:6px;font-family:var(--mono)}
+
+/* meta de HbA1c em destaque (card DM2) */
+.hba1c-target{display:flex;align-items:baseline;gap:8px;padding:8px 12px;background:var(--bg-card-alt);border:1px solid var(--line);border-radius:6px}
+.hba1c-target-label{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint)}
+.hba1c-target-value{font-family:var(--font-display);font-size:30px;font-weight:600;color:var(--accent-dm2);line-height:1;font-variation-settings:"opsz" 40}
+.hba1c-gap{font-size:11.5px;color:var(--ink-soft);margin-top:6px;font-family:var(--mono)}
+/* bloco de insulina no card DM2 */
+.insulina-box{background:color-mix(in srgb,var(--accent-dm2) 8%,var(--bg-card));border:1px solid color-mix(in srgb,var(--accent-dm2) 30%,transparent);border-radius:6px;padding:9px 11px;margin-top:8px;font-size:12.5px;line-height:1.45}
+.insulina-box .insulina-fase{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-dm2);margin-bottom:3px}
+
+/* Checklist de medicação (Seção 08) */
+.med-group{margin-bottom:12px}
+.med-group-title{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:4px}
+.med-check{display:grid;grid-template-columns:18px 1fr 92px;gap:10px;align-items:center;padding:5px 8px;border:1px solid transparent;border-radius:2px;cursor:pointer;font-size:13.5px}
+.med-check:hover{background:var(--bg-card-alt)}
+.med-check.on{background:var(--bg-card-alt);border-color:var(--line)}
+.med-check input[type=checkbox]{margin:0;cursor:pointer;accent-color:var(--accent)}
+.med-check .med-name{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--ink)}
+.med-check .med-strength{color:var(--ink-faint);font-size:12px}
+.med-check .med-apres{width:auto;flex:0 0 auto;color:var(--ink-faint);font-size:11.5px;font-family:inherit;border:1px solid var(--line);border-radius:3px;background:var(--bg-card);padding:1px 18px 1px 5px;cursor:pointer;line-height:1.4}
+.med-check .med-apres:hover{border-color:var(--ink-faint);color:var(--ink)}
+.med-dose{width:100%;padding:4px 6px;font-size:12.5px;text-align:right}
+.med-dose:disabled{opacity:.35;background:var(--bg-card-alt);cursor:not-allowed}
+.med-foot{font-size:11.5px;color:var(--ink-faint);margin-top:6px;line-height:1.45}
+
+/* Seletor de estatina */
+.estatina-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.estatina-row .choice label{font-size:13px}
+.estatina-dose{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-soft)}
+.estatina-dose input{width:70px;padding:4px 6px;font-size:12.5px}
+
+/* Itens herdados / espelhados (preenchidos automaticamente) */
+.herdados{margin-top:10px;padding:8px 10px;background:var(--bg-card-alt);border-radius:2px}
+.herdados-title{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:5px}
+.check-item input:disabled{cursor:not-allowed}
+
+/* Nota de laboratório / disponibilidade */
+.lab-note{font-size:11.5px;color:var(--ink-faint);margin-top:6px;line-height:1.45}
+
+/* Mostrador de CID para registro */
+.cid-panel{background:var(--bg-card);border:1px solid var(--line-strong);border-radius:6px;padding:10px 12px;box-shadow:var(--shadow-sm)}
+.cid-panel-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cid-panel-hint{font-size:9px;letter-spacing:.03em;opacity:.7;text-transform:none}
+.cid-chips{display:flex;flex-wrap:wrap;gap:6px}
+.cid-chip{display:inline-flex;align-items:baseline;gap:6px;padding:4px 10px;border:1px solid var(--line-strong);border-radius:20px;background:var(--bg);cursor:pointer;font-family:var(--font-body);transition:border-color .15s,background .15s}
+.cid-chip:hover{border-color:var(--accent);background:#fff}
+.cid-chip .cid-code{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--accent)}
+.cid-chip .cid-label{font-size:11px;color:var(--ink-soft)}
+
+@media (max-width:600px){
+  .med-check{grid-template-columns:18px 1fr 80px;gap:6px}
+  .estatina-row{flex-direction:column;align-items:stretch}
+}
+
+/* ===================================================================
+   MOTION + COLOR + DELIGHT (impeccable: animate / colorize / delight / overdrive)
+   Product UI: a motion transmite ESTADO (feedback, revelação, transição).
+   =================================================================== */
+.cat-badge{transition:background .25s var(--ease-out-quart),color .25s var(--ease-out-quart)}
+.result-label,.result-meta,.result-decision{transition:color .25s var(--ease-out-quart)}
+input[type="number"]:focus,input[type="text"]:focus,select:focus{box-shadow:0 0 0 3px rgba(30,58,95,.10)}
+.btn-copy,.btn-add,.cid-chip,.choice label,.med-check,.btn-explica{transition:transform .12s var(--ease-out-quart),background .15s,border-color .15s,color .15s,box-shadow .15s}
+.btn-copy:active,.btn-add:active,.cid-chip:active,.btn-explica:active{transform:translateY(1px) scale(.985)}
+
+/* OVERDRIVE — espectro de risco: o marcador desliza até a posição do paciente */
+.risk-spectrum{margin-top:11px}
+.risk-track{position:relative;height:8px;border-radius:6px;
+  background:linear-gradient(90deg,var(--level-1) 0%,var(--level-2) 34%,var(--level-3) 60%,var(--level-4) 82%,var(--level-5) 100%);
+  box-shadow:inset 0 1px 2px rgba(26,29,35,.20)}
+.risk-marker{position:absolute;top:50%;left:0;width:15px;height:15px;border-radius:50%;
+  background:#fff;border:2.5px solid var(--ink);box-shadow:0 2px 6px rgba(26,29,35,.35);
+  transform:translate(-50%,-50%);transition:left .65s var(--ease-out-expo)}
+.risk-scale{display:flex;justify-content:space-between;margin-top:5px;
+  font-family:var(--mono);font-size:8px;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-faint)}
+
+/* PREVENT em destaque (count-up no JS) */
+#has-prevent-num,.prevent-display strong{font-variant-numeric:tabular-nums}
+
+/* colorize — realce estático dos níveis altos (sem loop, sem fadiga) */
+.cat-alto,.cat-muito_alto,.cat-extremo{box-shadow:0 0 0 1px color-mix(in srgb,currentColor 35%,transparent) inset}
+
+/* delight — pop sutil ao marcar, entrada dos selos/chips */
+@media (prefers-reduced-motion: no-preference){
+  .med-check input[type=checkbox]:checked,.check-item input[type=checkbox]:checked{animation:checkPop .22s var(--ease-out-quart)}
+  @keyframes checkPop{0%{transform:scale(1)}45%{transform:scale(1.22)}100%{transform:scale(1)}}
+  .auto-ticked::after{animation:badgeIn .28s var(--ease-out-quart) both}
+  @keyframes badgeIn{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
+  .cid-chip{animation:chipIn .3s var(--ease-out-quart) both}
+  @keyframes chipIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+}
+
+/* acessibilidade: foco visível para teclado */
+.btn-copy:focus-visible,.btn-add:focus-visible,.cid-chip:focus-visible,.btn-explica:focus-visible,
+.check-item input:focus-visible,.med-check input:focus-visible,.renal-cell:focus-visible,
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.choice input:focus-visible + label{outline:2px solid var(--accent);outline-offset:2px}
+
+/* acessibilidade: respeita redução de movimento */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .risk-marker{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div>
+      <h1 class="header-title">Manejo <em>Cardiometabólico</em></h1>
+      <p class="header-sub"><strong>Hipertensão · Dislipidemia · Diabetes tipo 2 — apoio à decisão na APS de Curitiba</strong></p>
+    </div>
+    <div class="header-actions">
+      <button class="btn-add no-print" onclick="resetForm()">↻ Limpar</button>
+    </div>
+  </div>
+</header>
+
+<div class="summary-bar" id="summary-bar" style="display:none">
+  <div class="summary-inner">
+    <div class="summary-cell" data-diretriz="has" id="summary-has"></div>
+    <div class="summary-cell" data-diretriz="dlp" id="summary-dlp"></div>
+    <div class="summary-cell" data-diretriz="dm2" id="summary-dm2"></div>
+  </div>
+</div>
+
+<div class="wrapper">
+  <main class="main-col">
+
+    <!-- SEÇÃO — PACIENTE E EXAMES -->
+    <section class="section">
+      <h2 class="section-title">Dados do <em>paciente</em> <span class="tag tag-both">HAS · DSLP · DM2</span></h2>
+      <p class="section-desc">Idade, sexo, PA e exames. Alimentam o PREVENT, a dislipidemia e o diagnóstico do DM2.</p>
+
+      <div class="field-row">
+        <div class="field">
+          <label class="label">Idade (anos)</label>
+          <input type="number" id="age" min="18" max="110" placeholder="ex: 58" oninput="onIdadeChange();recompute()" autofocus>
+        </div>
+        <div class="field">
+          <label class="label">Sexo biológico</label>
+          <div class="choice-group">
+            <div class="choice"><input type="radio" name="sex" id="sex-m" value="M" onchange="recompute()"><label for="sex-m">Feminino</label></div>
+            <div class="choice"><input type="radio" name="sex" id="sex-h" value="H" onchange="recompute()"><label for="sex-h">Masculino</label></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label class="label">PAS <span class="label-hint">(mmHg)</span></label>
+          <input type="number" id="sbp" min="60" max="280" placeholder="ex: 148" oninput="recompute()">
+        </div>
+        <div class="field">
+          <label class="label">PAD <span class="label-hint">(mmHg)</span></label>
+          <input type="number" id="dbp" min="30" max="180" placeholder="ex: 92" oninput="recompute()">
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label">Tabagismo atual</label>
+        <div class="choice-group">
+          <div class="choice"><input type="radio" name="smoker" id="smk-n" value="0" checked onchange="recompute()"><label for="smk-n">Não</label></div>
+          <div class="choice"><input type="radio" name="smoker" id="smk-y" value="1" onchange="recompute()"><label for="smk-y">Sim</label></div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-label">Exames laboratoriais</div>
+        <div class="field-row-3">
+          <div class="field"><label class="label">Colesterol total <span class="label-hint">(mg/dL)</span></label><input type="number" id="tc" min="80" max="500" placeholder="ex: 200" oninput="recompute()"></div>
+          <div class="field"><label class="label">HDL <span class="label-hint">(mg/dL)</span></label><input type="number" id="hdl" min="15" max="120" placeholder="ex: 45" oninput="recompute()"></div>
+          <div class="field"><label class="label">Triglicerídeos <span class="label-hint">(mg/dL)</span></label><input type="number" id="tg" min="20" max="2000" placeholder="ex: 150" oninput="recompute()"></div>
+        </div>
+        <div class="field-row-3" style="margin-top:8px">
+          <div class="field"><label class="label">LDL-c <span class="label-hint" id="ldl-hint">(mg/dL)</span></label><input type="number" id="ldl" min="20" max="400" placeholder="ex: 130" oninput="recompute()"></div>
+          <div class="field"><label class="label">Glicemia jejum <span class="label-hint">(mg/dL)</span></label><input type="number" id="dm2-glic-jejum" min="30" max="800" placeholder="ex: 110" oninput="recompute()"></div>
+          <div class="field"><label class="label">HbA1c <span class="label-hint">(%)</span></label><input type="number" id="dm2-hba1c" min="3" max="20" step="0.1" placeholder="ex: 6,4" oninput="recompute()"></div>
+        </div>
+        <div class="field-row" style="margin-top:8px">
+          <div class="field"><label class="label">TFGe <span class="label-hint">(mL/min/1,73m²)</span></label><input type="number" id="egfr" min="5" max="160" placeholder="ex: 85" oninput="atualizarRenal();recompute()"></div>
+          <div class="field"><label class="label">RAC <span class="label-hint">(mg/g)</span></label><input type="number" id="rac" min="0" max="5000" placeholder="ex: 12" oninput="atualizarRenal();recompute()"></div>
+        </div>
+        <div class="lab-note" id="lipid-derivado">Informe os triglicerídeos: o LDL é calculado por Friedewald. Sem TG, digite o LDL direto.</div>
+
+        <details style="margin-top:6px">
+          <summary>Interpretação renal · KDIGO (TFGe × RAC)</summary>
+          <div class="det-body" style="padding:8px 0 0 14px">
+            <div class="renal-grid">
+              <div class="head"></div>
+              <div class="head">A1<br><span style="font-size:9.5px">&lt;30</span></div>
+              <div class="head">A2<br><span style="font-size:9.5px">30-299</span></div>
+              <div class="head">A3<br><span style="font-size:9.5px">≥300</span></div>
+              <div class="row-label">G1 · ≥90</div>
+              <div class="renal-cell cat-none" data-g="1" data-alb="0">·</div>
+              <div class="renal-cell cat-alto" data-g="1" data-alb="1">Alto</div>
+              <div class="renal-cell cat-muito_alto" data-g="1" data-alb="2">M. Alto</div>
+              <div class="row-label">G2 · 60-89</div>
+              <div class="renal-cell cat-none" data-g="2" data-alb="0">·</div>
+              <div class="renal-cell cat-alto" data-g="2" data-alb="1">Alto</div>
+              <div class="renal-cell cat-muito_alto" data-g="2" data-alb="2">M. Alto</div>
+              <div class="row-label">G3a · 45-59</div>
+              <div class="renal-cell cat-alto" data-g="3a" data-alb="0">Alto</div>
+              <div class="renal-cell cat-alto" data-g="3a" data-alb="1">Alto</div>
+              <div class="renal-cell cat-muito_alto" data-g="3a" data-alb="2">M. Alto</div>
+              <div class="row-label">G3b · 30-44</div>
+              <div class="renal-cell cat-alto" data-g="3b" data-alb="0">Alto</div>
+              <div class="renal-cell cat-muito_alto" data-g="3b" data-alb="1">M. Alto</div>
+              <div class="renal-cell cat-muito_alto" data-g="3b" data-alb="2">M. Alto</div>
+              <div class="row-label">G4-G5 · &lt;30</div>
+              <div class="renal-cell cat-muito_alto" data-g="4" data-alb="0">M. Alto</div>
+              <div class="renal-cell cat-muito_alto" data-g="4" data-alb="1">M. Alto</div>
+              <div class="renal-cell cat-muito_alto" data-g="4" data-alb="2">M. Alto</div>
+            </div>
+            <div class="lab-note">Na APS, pedir <strong>RAC</strong> (relação albumina/creatinina). Não há código de microalbuminúria; a RAC é o rastreio de nefropatia.</div>
+          </div>
+        </details>
+
+        <details style="margin-top:6px">
+          <summary>Como cada diretriz usa o PREVENT</summary>
+          <div class="det-body" style="padding:8px 0 0 14px">
+            <strong>HAS · SBC 2025:</strong> &lt;5% baixo · 5 a &lt;7,5% limítrofe · 7,5 a &lt;20% intermediário · ≥20% alto.<br><br>
+            <strong>Dislipidemia · SBC 2025:</strong> &lt;5% baixo · 5 a &lt;20% intermediário · ≥20% alto. Agravantes reclassificam. LDL 160-189 reclassifica baixo→intermediário. PREVENT validado para 30 a 79 anos.
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- SEÇÃO — MEDICAÇÕES EM USO -->
+    <section class="section">
+      <h2 class="section-title">Tratamento <em>atual</em> <span class="tag tag-both">HAS · DSLP · DM2</span></h2>
+      <p class="section-desc">O que o paciente já usa. Vias: <span class="via via-u">Unidade</span> · <span class="via via-fp">Farmácia popular</span> · <span class="via via-lme">LME</span>.</p>
+
+      <div class="subsection-label">Anti-hipertensivos</div>
+      <div id="med-list"></div>
+
+      <div class="subsection">
+        <div class="subsection-label">Estatina em uso</div>
+        <div class="estatina-row">
+          <div class="choice"><input type="radio" name="estatina" id="est-no" value="" checked onchange="onEstatinaChange();recompute()"><label for="est-no">Nenhuma</label></div>
+          <div class="choice"><input type="radio" name="estatina" id="est-sinva" value="sinva" onchange="onEstatinaChange();recompute()"><label for="est-sinva">Sinvastatina <span class="via via-u">Unidade</span> <span class="via via-fp">Farmácia popular</span></label></div>
+          <div class="choice"><input type="radio" name="estatina" id="est-atorva" value="atorva" onchange="onEstatinaChange();recompute()"><label for="est-atorva">Atorvastatina <span class="via via-lme">LME</span></label></div>
+          <span class="estatina-dose" id="estatina-dose-wrap" style="display:none"><input type="number" id="estatina-dose" min="5" max="80" placeholder="mg" oninput="recompute()"> mg/noite</span>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-label">Antidiabéticos e insulina</div>
+        <div id="dm2-med-list"></div>
+        <div class="med-foot">Orais em nº de comprimidos/dia; insulinas em U/dia. Ajuste ao marcar.</div>
+        <div class="field-row" style="margin-top:8px">
+          <div class="field" style="margin:0"><label class="label">Esquema da NPH <span class="label-hint">(se usa NPH)</span></label>
+            <select id="dm2-nph-esquema" onchange="recompute()">
+              <option value="">—</option>
+              <option value="1x">1x ao deitar (bedtime)</option>
+              <option value="2x">2x ou mais ao dia</option>
+            </select>
+          </div>
+          <div class="field" style="margin:0;align-self:end">
+            <label class="check-item" style="padding:6px 0"><input type="checkbox" id="dm2-tem-glicosimetro" onchange="recompute()"><div>Já tem glicosímetro/AMGC <span class="check-item-sub">desmarque se precisa solicitar</span></div></label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO — FATORES DE RISCO E EVENTOS -->
+    <section class="section">
+      <h2 class="section-title">Eventos e <em>fatores de risco</em> <span class="tag tag-both">HAS · DSLP</span></h2>
+      <p class="section-desc">Eventos CV, aterosclerose, agravantes e estratificadores. Itens em cinza são herdados automaticamente.</p>
+
+      <div class="fr-grid">
+        <div>
+          <div class="subsection-label">Evento CV maior prévio · DCVA</div>
+          <div class="check-list">
+            <label class="check-item"><input type="checkbox" class="evento-maior" data-key="sca" onchange="recompute()"><div><div>Síndrome coronária aguda recente</div><div class="check-item-sub">≤12 meses</div></div></label>
+            <label class="check-item"><input type="checkbox" class="evento-maior" data-key="iam" onchange="recompute()"><div>Histórico de infarto do miocárdio</div></label>
+            <label class="check-item"><input type="checkbox" class="evento-maior" data-key="avc" onchange="recompute()"><div>Histórico de AVC isquêmico</div></label>
+            <label class="check-item"><input type="checkbox" class="evento-maior" data-key="dap" onchange="recompute()"><div><div>Doença arterial periférica sintomática</div><div class="check-item-sub">claudicação ITB &lt;0,85, revascularização ou amputação</div></div></label>
+            <label class="check-item"><input type="checkbox" class="dcva-heavy" data-key="obstr50" onchange="recompute()"><div><div>Obstrução arterial ≥50%</div><div class="check-item-sub">coronária, cerebrovascular ou periférica</div></div></label>
+            <label class="check-item"><input type="checkbox" class="dcva-heavy" data-key="revasc" onchange="recompute()"><div><div>Revascularização arterial prévia</div><div class="check-item-sub">coronária, carotídea, renal ou periférica</div></div></label>
+            <label class="check-item"><input type="checkbox" class="dcva-heavy" data-key="cac300" onchange="recompute()"><div>CAC &gt;300 UA</div></label>
+          </div>
+
+          <div class="subsection-label" style="margin-top:10px">Aterosclerose subclínica · alto risco direto <span class="tag tag-dlp">DLP</span></div>
+          <div class="check-list">
+            <label class="check-item"><input type="checkbox" class="alto-direto" data-key="placa-carot" onchange="recompute()"><div>Placa carotídea &lt;50%</div></label>
+            <label class="check-item"><input type="checkbox" class="alto-direto" data-key="cac100" onchange="recompute()"><div>CAC 100-300 UA ou percentil &gt;75</div></label>
+            <label class="check-item"><input type="checkbox" class="alto-direto" data-key="angiotc" onchange="recompute()"><div>Placa em angioTC coronária &lt;50%</div></label>
+            <label class="check-item"><input type="checkbox" class="alto-direto" data-key="aaa" onchange="recompute()"><div>Aneurisma de aorta abdominal</div></label>
+            <label class="check-item"><input type="checkbox" class="alto-direto" data-key="lpa180" onchange="recompute()"><div>Lp(a) &gt;180 mg/dL ou &gt;390 nmol/L</div></label>
+            <label class="check-item espelhado"><input type="checkbox" class="alto-direto" data-key="ldl190" disabled><div>LDL-c ≥190 <span class="label-hint">automático</span></div></label>
+          </div>
+
+          <div class="subsection-label" style="margin-top:10px">Critério adicional p/ Risco Extremo · Tabela 4.2 <span class="tag tag-dlp">DLP</span></div>
+          <div class="check-list">
+            <label class="check-item"><input type="checkbox" class="cond-ar" data-key="hcf" onchange="recompute()"><div>Hipercolesterolemia familiar</div></label>
+            <label class="check-item"><input type="checkbox" class="cond-ar" data-key="revasc-prev" onchange="recompute()"><div>CRM ou ICP prévia (fora do evento maior)</div></label>
+            <label class="check-item"><input type="checkbox" class="cond-ar" data-key="ldl100" onchange="recompute()"><div>LDL-c ≥100 apesar de estatina otimizada</div></label>
+            <label class="check-item"><input type="checkbox" class="cond-ar" data-key="agudo2a" onchange="recompute()"><div>Evento agudo &lt;2 anos</div></label>
+            <label class="check-item espelhado"><input type="checkbox" class="cond-ar" data-key="idade65" disabled><div>Idade ≥65 anos</div></label>
+            <label class="check-item espelhado"><input type="checkbox" class="cond-ar" data-key="dm-cond" disabled><div>Diabetes mellitus</div></label>
+            <label class="check-item espelhado"><input type="checkbox" class="cond-ar" data-key="has-cond" disabled><div>Hipertensão arterial</div></label>
+            <label class="check-item espelhado"><input type="checkbox" class="cond-ar" data-key="drc-cond" disabled><div>DRC com TFGe 15-59</div></label>
+            <label class="check-item espelhado"><input type="checkbox" class="cond-ar" data-key="tabag-cond" disabled><div>Tabagismo atual</div></label>
+          </div>
+        </div>
+
+        <div>
+          <div class="subsection-label">Agravantes · Tabela 4.3 <span class="tag tag-dlp">DLP</span></div>
+          <div class="check-list">
+            <label class="check-item"><input type="checkbox" class="agrav" data-key="hf-dcv" onchange="recompute()"><div><div>HF de DCV prematura</div><div class="check-item-sub">1º grau &lt;55a (H) ou &lt;65a (M)</div></div></label>
+            <label class="check-item"><input type="checkbox" class="agrav" data-key="esteatose" onchange="recompute()"><div>Esteatose hepática (esp. com fibrose)</div></label>
+            <label class="check-item"><input type="checkbox" class="agrav" data-key="sindrome-met" onchange="recompute()"><div>Síndrome metabólica</div></label>
+            <label class="check-item"><input type="checkbox" class="agrav" data-key="ar" onchange="recompute()"><div>Artrite reumatoide</div></label>
+            <label class="check-item"><input type="checkbox" class="agrav" data-key="psor" onchange="recompute()"><div>Psoríase</div></label>
+            <label class="check-item"><input type="checkbox" class="agrav" data-key="les" onchange="recompute()"><div>Lúpus eritematoso sistêmico</div></label>
+            <label class="check-item"><input type="checkbox" class="agrav" data-key="dii" onchange="recompute()"><div>Doença inflamatória intestinal</div></label>
+            <label class="check-item"><input type="checkbox" class="agrav" data-key="hiv" onchange="recompute()"><div>Infecção crônica pelo HIV</div></label>
+            <label class="check-item"><input type="checkbox" class="agrav" data-key="tx" onchange="recompute()"><div>Transplante de órgão</div></label>
+          </div>
+          <div id="agrav-mulher" class="subsection">
+            <div class="subsection-label">Específicos das mulheres</div>
+            <div class="check-list">
+              <label class="check-item"><input type="checkbox" class="agrav" data-key="menarca" onchange="recompute()"><div>Menarca ≤12a ou ≥17a</div></label>
+              <label class="check-item"><input type="checkbox" class="agrav" data-key="gest" onchange="recompute()"><div>Distúrbio gestacional prévio (PE, DMG, HAS)</div></label>
+              <label class="check-item"><input type="checkbox" class="agrav" data-key="parto-prem" onchange="recompute()"><div>Parto prematuro</div></label>
+              <label class="check-item"><input type="checkbox" class="agrav" data-key="rciu" onchange="recompute()"><div>RCIU</div></label>
+              <label class="check-item"><input type="checkbox" class="agrav" data-key="abortos" onchange="recompute()"><div>Abortos de repetição (≥3)</div></label>
+              <label class="check-item"><input type="checkbox" class="agrav" data-key="menopausa" onchange="recompute()"><div>Menopausa precoce (&lt;40a)</div></label>
+            </div>
+          </div>
+          <div class="subsection">
+            <div class="subsection-label">Biomarcadores</div>
+            <div class="check-list">
+              <label class="check-item"><input type="checkbox" class="agrav" data-key="lpa50" onchange="recompute()"><div>Lp(a) ≥50 mg/dL ou ≥125 nmol/L</div></label>
+              <label class="check-item"><input type="checkbox" class="agrav" data-key="pcr" onchange="recompute()"><div>PCR-us ≥2,0 mg/L</div></label>
+            </div>
+          </div>
+
+          <div class="subsection-label" style="margin-top:10px">Estratificadores do DM · Tabela 4.6/4.8 <span class="tag tag-dm2">DM2</span></div>
+          <div class="check-list">
+            <label class="check-item"><input type="checkbox" class="ear" data-key="dur10" onchange="recompute()"><div>DM há mais de 10 anos</div></label>
+            <label class="check-item"><input type="checkbox" class="ear" data-key="nac-inc" onchange="recompute()"><div>NAC incipiente</div></label>
+            <label class="check-item"><input type="checkbox" class="ear" data-key="retino-leve" onchange="recompute()"><div>Retinopatia não proliferativa leve</div></label>
+            <label class="check-item"><input type="checkbox" class="ear" data-key="cac10-300" onchange="recompute()"><div>CAC 10-300 UA</div></label>
+            <label class="check-item"><input type="checkbox" class="emar" data-key="dm1-20" onchange="recompute()"><div>DM1 &gt;20 anos pós-18a <span class="check-item-sub">muito alto</span></div></label>
+            <label class="check-item"><input type="checkbox" class="emar" data-key="estenose50" onchange="recompute()"><div>Estenose &gt;50% em qualquer território</div></label>
+            <label class="check-item"><input type="checkbox" class="emar" data-key="nac-inst" onchange="recompute()"><div>NAC instalada (dois TAC alterados)</div></label>
+            <label class="check-item"><input type="checkbox" class="emar" data-key="retino-mod-sev" onchange="recompute()"><div>Retinopatia moderada-severa/progressiva</div></label>
+          </div>
+        </div>
+        <div class="herdados fr-full">
+          <div class="herdados-title">Herdados (automático)</div>
+          <div class="check-list">
+            <label class="check-item espelhado"><input type="checkbox" class="ear" data-key="has" disabled><div>Hipertensão arterial</div></label>
+            <label class="check-item espelhado"><input type="checkbox" class="ear" data-key="tabag" disabled><div>Tabagismo ativo</div></label>
+            <label class="check-item espelhado"><input type="checkbox" class="ear" data-key="hf-dac" disabled><div>HF de DCV/DAC prematura</div></label>
+            <label class="check-item espelhado"><input type="checkbox" class="ear" data-key="sm" disabled><div>Síndrome metabólica</div></label>
+            <label class="check-item espelhado"><input type="checkbox" class="ear" data-key="placa-cart" disabled><div>Placa carotídea &lt;50%</div></label>
+            <label class="check-item espelhado"><input type="checkbox" class="ear" data-key="angio-tc" disabled><div>AngioTC com placa &lt;50%</div></label>
+            <label class="check-item espelhado"><input type="checkbox" class="ear" data-key="aaa" disabled><div>Aneurisma de aorta abdominal</div></label>
+            <label class="check-item espelhado"><input type="checkbox" class="emar" data-key="hipercol-grave" disabled><div>Hipercolesterolemia grave (CT &gt;310 ou LDL &gt;190)</div></label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO — DIABETES (DM2) -->
+    <section class="section">
+      <h2 class="section-title">Diabetes <em>tipo 2</em> <span class="tag tag-dm2">DM2</span></h2>
+      <p class="section-desc">Detecção automática pelos exames ou pelo tratamento em uso. Aqui ficam o manejo e os estratificadores da dislipidemia.</p>
+
+      <label class="check-item" style="padding:4px 0"><input type="checkbox" id="dm2-conhecido" onchange="recompute()"><div>Diabético em acompanhamento <span class="check-item-sub">marque se já é diabético conhecido e ainda não digitou os exames</span></div></label>
+
+            <div class="field-row" style="margin-top:8px">
+              <div class="field" style="margin:0"><label class="label">Peso <span class="label-hint">(kg)</span></label><input type="number" id="dm2-peso" min="20" max="300" placeholder="ex: 82" oninput="recompute()"></div>
+              <div class="field" style="margin:0"><label class="label">Altura <span class="label-hint">(cm)</span></label><input type="number" id="dm2-altura" min="100" max="220" placeholder="ex: 170" oninput="recompute()"></div>
+            </div>
+            <div class="lab-note" id="dm2-imc-note"></div>
+
+            <div class="field" style="margin-top:8px">
+              <label class="label">Tempo de diagnóstico</label>
+              <div class="choice-group">
+                <div class="choice"><input type="radio" name="dm2TempoDx" id="dm2-dx-novo" value="novo" onchange="recompute()"><label for="dm2-dx-novo">&lt; 3 meses</label></div>
+                <div class="choice"><input type="radio" name="dm2TempoDx" id="dm2-dx-cron" value="cronico" checked onchange="recompute()"><label for="dm2-dx-cron">≥ 3 meses</label></div>
+              </div>
+            </div>
+
+            <div class="field hidden" id="dm2-idoso-wrap" style="margin-top:8px">
+              <label class="label">Estrato do idoso (≥60a)</label>
+              <select id="dm2-idoso" onchange="recompute()">
+                <option value="saudavel">Saudável (poucas comorbidades)</option>
+                <option value="comprometido">Comprometido (multimorbidade)</option>
+                <option value="muito">Muito comprometido (terminal/grave)</option>
+              </select>
+            </div>
+
+            <label class="check-item" style="padding:8px 0 2px"><input type="checkbox" id="dm2-sint-agudo" onchange="recompute()"><div>Sintomas de hiperglicemia aguda agora, ou internação por DM2 <span class="check-item-sub">gatilho de insulinoterapia</span></div></label>
+
+            <div class="subsection-label" style="margin:8px 0 4px">Complicações (definem CID E11.x)</div>
+            <div class="check-list">
+              <label class="check-item"><input type="checkbox" class="dm2-compl" data-key="renal" onchange="recompute()"><div>Nefropatia (RAC ≥30 / albuminúria)</div></label>
+              <label class="check-item"><input type="checkbox" class="dm2-compl" data-key="oftalmica" onchange="recompute()"><div>Retinopatia</div></label>
+              <label class="check-item"><input type="checkbox" class="dm2-compl" data-key="neuro" onchange="recompute()"><div>Neuropatia (parestesia/dor MMII, pé diabético)</div></label>
+              <label class="check-item"><input type="checkbox" class="dm2-compl" data-key="circ" onchange="recompute()"><div>Doença arterial periférica / circulatória</div></label>
+            </div>
+
+            <details style="margin-top:8px">
+              <summary>Apoio ao diagnóstico (sintomas e HbA1c não confiável)</summary>
+              <div class="det-body" style="padding:8px 0 0 14px">
+                <div class="subsection-label" style="margin:0 0 4px">Sintomas clássicos (Quadro 2)</div>
+                <div class="check-list">
+                  <label class="check-item"><input type="checkbox" class="dm2-sintoma" data-key="poliuria" onchange="recompute()"><div>Poliúria / noctúria</div></label>
+                  <label class="check-item"><input type="checkbox" class="dm2-sintoma" data-key="polidipsia" onchange="recompute()"><div>Polidipsia</div></label>
+                  <label class="check-item"><input type="checkbox" class="dm2-sintoma" data-key="perda" onchange="recompute()"><div>Perda ponderal não intencional</div></label>
+                  <label class="check-item"><input type="checkbox" class="dm2-sintoma" data-key="polifagia" onchange="recompute()"><div>Polifagia</div></label>
+                </div>
+                <label class="check-item" style="margin-top:6px"><input type="checkbox" id="dm2-distorce" onchange="recompute()"><div>Condição que distorce a HbA1c (Quadro 3) <span class="check-item-sub">anemia/hemoglobinopatia/transfusão/IRC/diálise/gestação 2-3ºtri/fibrose cística → usar a glicemia de jejum</span></div></label>
+              </div>
+            </details>
+
+    </section>
+
+    <!-- SEÇÃO — OUTRAS COMORBIDADES -->
+    <section class="section">
+      <h2 class="section-title">LOA e <em>populações especiais</em> <span class="tag tag-both">HAS + DLP</span></h2>
+      <p class="section-desc">Lesão de órgão-alvo e populações especiais da HAS. A DRC é classificada sozinha pela TFGe/RAC.</p>
+
+      <div class="check-list">
+
+        <label class="check-item"><input type="checkbox" id="cond-loa" onchange="recompute()"><div><div>Lesão de órgão-alvo (LOA)</div><div class="check-item-sub">HVE, retinopatia hipertensiva III/IV, microalbuminúria, ITB &lt;0,9</div></div></label>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-label">Populações especiais · só diretriz de HAS</div>
+        <div class="check-list">
+          <label class="check-item"><input type="checkbox" id="esp-icfer" onchange="recompute()"><div><div>Insuficiência cardíaca com FE reduzida</div><div class="check-item-sub">FE &lt;40% por ECO</div></div></label>
+          <label class="check-item"><input type="checkbox" id="esp-dac" onchange="recompute()"><div><div>DAC estabelecida sem evento maior cadastrado</div><div class="check-item-sub">Angina estável, sem IAM/SCA marcados acima</div></div></label>
+          <label class="check-item"><input type="checkbox" id="esp-fragil" onchange="recompute()"><div><div>Idoso frágil ou hipotensão ortostática</div><div class="check-item-sub">CFS ≥5, queda de PAS ≥20 mmHg em ortostase, expectativa de vida reduzida</div></div></label>
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+
+  </main>
+</div>
+
+<!-- RESULTADOS (largura total) -->
+<div class="results-wrap">
+
+  <!-- PAINEL DE AVISOS (sanity checks) -->
+  <div id="sanity-panel" class="sanity-panel" style="display:none"></div>
+
+  <div class="results-row">
+
+    <!-- CARD HAS -->
+    <div class="result-card" data-diretriz="has">
+      <div class="result-header">
+        <div class="result-diretriz">Hipertensão</div>
+        <div class="result-label" id="has-pa-label">Aguardando <em>dados</em></div>
+        <div class="result-cat-line" id="has-pa-value"></div>
+        <div id="has-risco-badge" style="margin-top:6px"></div>
+        <div class="risk-spectrum" id="has-spectrum" style="display:none">
+          <div class="risk-track"><div class="risk-marker" id="has-marker"></div></div>
+          <div class="risk-scale"><span>Baixo</span><span>Limítrofe</span><span>Interm.</span><span>Alto</span></div>
+        </div>
+      </div>
+      <div class="result-section">
+        <div class="result-section-title">
+          <span>Risco CV pela HAS</span>
+          <button class="btn-explica" onclick="toggleExplica('has')" title="Mostrar critérios que levaram a esta classificação">Por quê?</button>
+        </div>
+        <div class="prevent-display" id="has-prevent-display">PREVENT 10 anos: <strong>aguardando</strong></div>
+        <ul class="justif-list" id="has-justif"></ul>
+        <div id="has-explica" class="explica-box" style="display:none"></div>
+      </div>
+      <div class="result-section">
+        <div class="result-section-title">Meta de PA</div>
+        <div class="result-meta" id="has-meta"></div>
+      </div>
+      <div class="result-section">
+        <div class="result-section-title">Decisão clínica</div>
+        <div class="result-decision" id="has-decisao">Preencha os dados básicos.</div>
+        <div id="has-acao"></div>
+      </div>
+    </div>
+
+    <!-- CARD DISLIPIDEMIA -->
+    <div class="result-card" data-diretriz="dlp">
+      <div class="result-header">
+        <div class="result-diretriz">Dislipidemia</div>
+        <div class="result-label" id="dlp-cat-label">Aguardando <em>dados</em></div>
+        <div id="dlp-risco-badge" style="margin-top:6px"></div>
+        <div class="risk-spectrum" id="dlp-spectrum" style="display:none">
+          <div class="risk-track"><div class="risk-marker" id="dlp-marker"></div></div>
+          <div class="risk-scale"><span>Baixo</span><span>Interm.</span><span>Alto</span><span>M. alto</span><span>Extremo</span></div>
+        </div>
+      </div>
+      <div class="result-section">
+        <div class="result-section-title">
+          <span>Categoria de risco</span>
+          <button class="btn-explica" onclick="toggleExplica('dlp')" title="Mostrar critérios que levaram a esta classificação">Por quê?</button>
+        </div>
+        <ul class="justif-list" id="dlp-justif"></ul>
+        <div id="dlp-explica" class="explica-box" style="display:none"></div>
+      </div>
+      <div class="result-section">
+        <div class="result-section-title">Metas lipídicas</div>
+        <div class="result-meta" id="dlp-metas"></div>
+      </div>
+      <div class="result-section">
+        <div class="result-section-title">Conduta farmacológica</div>
+        <div id="dlp-acao"><p style="color:var(--ink-faint);font-size:13px">Aguardando dados.</p></div>
+      </div>
+    </div>
+
+    <!-- CARD DM2 -->
+    <div class="result-card" data-diretriz="dm2" id="card-dm2">
+      <div class="result-header">
+        <div class="result-diretriz">Diabetes tipo 2</div>
+        <div class="result-label" id="dm2-status-label">Aguardando <em>dados</em></div>
+        <div id="dm2-risco-badge" style="margin-top:6px"></div>
+        <div class="risk-spectrum" id="dm2-spectrum" style="display:none">
+          <div class="risk-track"><div class="risk-marker" id="dm2-marker"></div></div>
+          <div class="risk-scale"><span>Baixo</span><span>Interm.</span><span>Alto</span><span>M. alto</span></div>
+        </div>
+      </div>
+      <div class="result-section">
+        <div class="result-section-title">
+          <span>Diagnóstico / risco CV</span>
+          <button class="btn-explica" onclick="toggleExplica('dm2')" title="Mostrar critérios">Por quê?</button>
+        </div>
+        <ul class="justif-list" id="dm2-justif"></ul>
+        <div id="dm2-explica" class="explica-box" style="display:none"></div>
+      </div>
+      <div class="result-section">
+        <div class="result-section-title">Meta de HbA1c</div>
+        <div class="result-meta" id="dm2-meta"></div>
+      </div>
+      <div class="result-section">
+        <div class="result-section-title">Próximo passo</div>
+        <div id="dm2-acao"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CID PARA REGISTRO -->
+  <div id="cid-panel" class="cid-panel" style="display:none">
+    <div class="cid-panel-label">CID para registro <span class="cid-panel-hint">clique para copiar</span></div>
+    <div class="cid-chips" id="cid-chips"></div>
+  </div>
+</div>
+
+<!-- OUTPUTS -->
+<div class="output-section">
+  <div class="output-block" id="block-a">
+    <div class="output-header">
+      <div class="output-label">Avaliação · #A <span class="edit-hint">editável antes de copiar</span></div>
+      <button class="btn-copy" onclick="copiar('output-a','#A copiado')">Copiar #A</button>
+    </div>
+    <textarea class="output-pre output-edit" id="output-a" rows="3" spellcheck="true" placeholder="Preencha os dados do paciente."></textarea>
+  </div>
+
+  <div class="output-block" id="block-p">
+    <div class="output-header">
+      <div class="output-label">Plano · #P <span class="edit-hint">ordem: HAS · dislipidemia · DM2 · editável</span></div>
+      <button class="btn-copy" onclick="copiar('output-p','#P copiado')">Copiar #P</button>
+    </div>
+    <textarea class="output-pre output-edit" id="output-p" rows="5" spellcheck="true" placeholder="Preencha os dados do paciente."></textarea>
+  </div>
+
+  <div class="output-block" id="block-insumos" style="display:none">
+    <div class="output-header">
+      <div class="output-label">Insulina e insumos <span class="edit-hint">quantidade mensal · editável</span></div>
+      <button class="btn-copy" onclick="copiar('output-insumos','Insumos copiados')">Copiar insumos</button>
+    </div>
+    <textarea class="output-pre output-edit" id="output-insumos" rows="6" spellcheck="true"></textarea>
+  </div>
+
+  <div class="output-block" id="block-teler" style="display:none">
+    <div class="output-header">
+      <div class="output-label">Telerregulação <span class="edit-hint">texto pronto · editável</span></div>
+      <button class="btn-copy" onclick="copiar('output-teler','Telerregulação copiada')">Copiar telerregulação</button>
+    </div>
+    <textarea class="output-pre output-edit" id="output-teler" rows="4" spellcheck="true"></textarea>
+  </div>
+
+  <div style="text-align:right;margin-top:6px">
+    <button class="btn-copy btn-secondary" onclick="copiarTudo()">Copiar #A + #P</button>
+  </div>
+</div>
+
+<footer class="footer">
+  <p class="footer-text">SBC 2025 · HAS: Arq Bras Cardiol 122(9):e20250624 · DISLIPIDEMIA: Arq Bras Cardiol 122(9):e20250640 · REMUME CURITIBA · FARMÁCIA POPULAR</p>
+  <p class="footer-text" style="margin-top:6px;opacity:0.7">Ferramenta de apoio à decisão — não substitui o julgamento clínico. Confira doses, contraindicações e disponibilidade antes de prescrever.</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// CATÁLOGO REMUME + FARMÁCIA POPULAR (anti-hipertensivos)
+// ============================================================
+// via: U = farmácia da unidade · FP = Farmácia Popular · U·FP = ambas (skill disponibilidade-mfc)
+const CATALOGO = {
+  // IECA
+  enal:        { classe:'IECA', nome:'Enalapril', strength:'10 mg', via:'U·FP', doseMin:5, doseMax:40, posologia:'12/12h', semanaInicio:10 },
+  capt:        { classe:'IECA', nome:'Captopril', strength:'25 mg', via:'U·FP', doseMin:25, doseMax:150, posologia:'8/8h', semanaInicio:75 },
+  // BRA
+  losart:      { classe:'BRA', nome:'Losartana', strength:'50 mg', via:'FP', doseMin:25, doseMax:100, posologia:'1x ou 12/12h', semanaInicio:50 },
+  // BCC diidropiridínico
+  anlod:       { classe:'BCC', nome:'Anlodipino', strength:'5 mg', via:'U·FP', doseMin:5, doseMax:10, posologia:'à noite', semanaInicio:5 },
+  nifed:       { classe:'BCC', nome:'Nifedipino', strength:'10 mg', via:'U', doseMin:20, doseMax:60, posologia:'8/8h', semanaInicio:30 },
+  // Tiazídico
+  hctz:        { classe:'DIU', nome:'Hidroclorotiazida', strength:'25 mg', via:'U·FP', doseMin:12.5, doseMax:25, posologia:'pela manhã', semanaInicio:25 },
+  // Diurético de alça
+  furosemida:  { classe:'DIU-alça', nome:'Furosemida', strength:'40 mg', via:'U·FP', doseMin:20, doseMax:80, posologia:'pela manhã', semanaInicio:40 },
+  // Antagonista mineralocorticoide
+  espiro:      { classe:'ARM', nome:'Espironolactona', strength:'25/100 mg', via:'U·FP', doseMin:25, doseMax:50, posologia:'pela manhã', semanaInicio:25 },
+  // Betabloqueador
+  atenolol:    { classe:'BB', nome:'Atenolol', strength:'25/50 mg', via:'U·FP', doseMin:25, doseMax:100, posologia:'pela manhã', semanaInicio:50 },
+  carvedilol:  { classe:'BB', nome:'Carvedilol', strength:'6,25/25 mg', via:'U', doseMin:6.25, doseMax:50, posologia:'12/12h', semanaInicio:12.5 },
+  metoprolol:  { classe:'BB', nome:'Metoprolol succinato', strength:'25 mg', via:'FP', doseMin:25, doseMax:200, posologia:'1x/dia', semanaInicio:50 },
+  propranolol: { classe:'BB', nome:'Propranolol', strength:'40 mg', via:'U·FP', doseMin:40, doseMax:240, posologia:'12/12h', semanaInicio:80 },
+};
+// ordem e rótulo dos grupos no checklist
+const MED_GRUPOS = [
+  ['IECA','IECA'], ['BRA','BRA'], ['BCC','BCC diidropiridínico'],
+  ['DIU','Tiazídico'], ['DIU-alça','Diurético de alça'],
+  ['ARM','Espironolactona (ARM)'], ['BB','Betabloqueador'],
+];
+const VIA_CLASSE = { 'U':'via-u', 'FP':'via-fp', 'LME':'via-lme' };
+const VIA_LABEL = { 'U':'Unidade', 'FP':'Farmácia popular', 'LME':'LME' };
+function viaTags(via){
+  return (via||'').split('·').map(v => `<span class="via ${VIA_CLASSE[v]||'via-u'}">${VIA_LABEL[v]||v}</span>`).join(' ');
+}
+
+// ============================================================
+// CATÁLOGO DM2 (PCDT / Apêndice B). Doses orais em mg/dia, insulinas em U/dia.
+// ============================================================
+const CATALOGO_DM2 = {
+  metforminaXR:  { classe:'Biguanida', nome:'Metformina XR', strength:'500 mg', via:'FP', unidade:'mg/dia', doseMin:500, doseMax:2000, posologia:'jantar', semanaInicio:500 },
+  metformina:    { classe:'Biguanida', nome:'Metformina', strength:'500/850 mg', via:'U·FP', unidade:'mg/dia', doseMin:500, doseMax:2550, posologia:'2-3x/dia c/ refeições', semanaInicio:500 },
+  gliclazida:    { classe:'Sulfonilureia', nome:'Gliclazida MR', strength:'30/60 mg', via:'U', unidade:'mg/dia', doseMin:30, doseMax:120, posologia:'manhã', semanaInicio:30 },
+  glibenclamida: { classe:'Sulfonilureia', nome:'Glibenclamida', strength:'5 mg', via:'U·FP', unidade:'mg/dia', doseMin:5, doseMax:20, posologia:'manhã', semanaInicio:5 },
+  dapagliflozina:{ classe:'iSGLT2', nome:'Dapagliflozina', strength:'10 mg', via:'FP·LME', unidade:'mg/dia', doseMin:10, doseMax:10, posologia:'1x/dia', semanaInicio:10 },
+  nph:           { classe:'Insulina basal', nome:'NPH humana', strength:'100 U/mL', via:'U·FP', unidade:'U/dia', doseMin:10, doseMax:300, posologia:'bedtime/manhã', semanaInicio:10 },
+  aiap:          { classe:'Insulina basal', nome:'Glargina (análoga prolongada)', strength:'100/300 U/mL', via:'U', unidade:'U/dia', doseMin:10, doseMax:300, posologia:'1x/dia', semanaInicio:10 },
+  regular:       { classe:'Insulina bolus', nome:'Regular humana', strength:'100 U/mL', via:'U·FP', unidade:'U/dia', doseMin:4, doseMax:200, posologia:'pré-refeição', semanaInicio:4 },
+  aiar:          { classe:'Insulina bolus', nome:'Análoga rápida (asparte/lispro)', strength:'100 U/mL', via:'LME', unidade:'U/dia', doseMin:4, doseMax:200, posologia:'pré-refeição', semanaInicio:4 },
+};
+// mg por comprimido — a entrada é em nº de comprimidos/dia; a dose em mg é derivada. Insulinas ficam em U.
+const MG_COMP = { enal:10, capt:25, losart:50, anlod:5, nifed:10, hctz:25, furosemida:40, espiro:25, atenolol:25, carvedilol:6.25, metoprolol:25, propranolol:40 };
+Object.keys(MG_COMP).forEach(k => { if (CATALOGO[k]) CATALOGO[k].mgComp = MG_COMP[k]; });
+const MG_COMP_DM2 = { metforminaXR:500, metformina:850, gliclazida:30, glibenclamida:5, dapagliflozina:10 };
+Object.keys(MG_COMP_DM2).forEach(k => { if (CATALOGO_DM2[k]) CATALOGO_DM2[k].mgComp = MG_COMP_DM2[k]; });
+// Apresentações (mg/comprimido) quando o medicamento tem mais de uma; o dropdown define a conversão cp→mg.
+const APRES = { espiro:[25,100], atenolol:[25,50], carvedilol:[6.25,25] };
+const APRES_DM2 = { metformina:[500,850], gliclazida:[30,60] };
+function fmtApres(n){ return (+n).toString().replace('.', ','); }
+function apresControl(k, v, map) {
+  const opts = map[k];
+  if (!opts || opts.length < 2) return `<span class="med-strength">${v.strength}</span>`;
+  const o = opts.map(mg => `<option value="${mg}"${mg === v.mgComp ? ' selected' : ''}>${fmtApres(mg)} mg</option>`).join('');
+  return `<select class="med-apres" data-princ="${k}" title="Apresentação" onchange="recompute()">${o}</select>`;
+}
+const MED_GRUPOS_DM2 = [
+  ['Biguanida','Biguanida'], ['Sulfonilureia','Sulfonilureia'], ['iSGLT2','iSGLT2 (dapagliflozina)'],
+  ['Insulina basal','Insulina basal'], ['Insulina bolus','Insulina bolus (rápida)'],
+];
+function renderMedsDM2() {
+  const list = document.getElementById('dm2-med-list');
+  if (!list) return;
+  let html = '';
+  MED_GRUPOS_DM2.forEach(([classe, rotulo]) => {
+    const itens = Object.entries(CATALOGO_DM2).filter(([,v]) => v.classe === classe);
+    if (!itens.length) return;
+    html += `<div class="med-group"><div class="med-group-title">${rotulo}</div>`;
+    itens.forEach(([k,v]) => {
+      html += `<label class="med-check" data-princ="${k}">`
+        + `<input type="checkbox" class="dm2-med-cb" data-princ="${k}" onchange="onMedDM2Toggle('${k}');recompute()">`
+        + `<span class="med-name">${v.nome} ${apresControl(k, v, APRES_DM2)} ${viaTags(v.via)}</span>`
+        + `<input type="number" class="dm2-med-dose" data-princ="${k}" min="0" step="0.5" placeholder="${v.mgComp ? 'cp/dia' : v.unidade}" oninput="recompute()" disabled>`
+        + `</label>`;
+    });
+    html += `</div>`;
+  });
+  list.innerHTML = html;
+}
+function onMedDM2Toggle(k) {
+  const cb = document.querySelector(`.dm2-med-cb[data-princ="${k}"]`);
+  const dose = document.querySelector(`.dm2-med-dose[data-princ="${k}"]`);
+  if (!cb || !dose) return;
+  dose.disabled = !cb.checked;
+  const label = cb.closest('.med-check');
+  if (label) label.classList.toggle('on', cb.checked);
+  if (cb.checked) { if (!dose.value) { const c = CATALOGO_DM2[k]; dose.value = c.mgComp ? Math.max(1, Math.round(c.semanaInicio / c.mgComp)) : c.semanaInicio; } }
+  else dose.value = '';
+}
+
+const LABELS_DLP = {
+  sca:'SCA recente (≤12 meses)', iam:'IAM prévio', avc:'AVC isquêmico prévio', dap:'DAP sintomática',
+  obstr50:'Obstrução arterial ≥50%', revasc:'Revascularização arterial prévia', cac300:'CAC >300 UA',
+  'placa-carot':'Placa carotídea <50%', cac100:'CAC 100-300 UA ou p75',
+  angiotc:'Placa em angioTC <50%', aaa:'AAA', ldl190:'LDL-c ≥190 mg/dL', lpa180:'Lp(a) >180 mg/dL',
+  'hf-dcv':'HF DCV prematura', esteatose:'Esteatose hepática', 'sindrome-met':'Síndrome metabólica',
+  ar:'AR', psor:'Psoríase', les:'LES', dii:'DII', hiv:'HIV', tx:'Transplante',
+  menarca:'Menarca precoce/tardia', gest:'Distúrbio gestacional', 'parto-prem':'Parto prematuro',
+  rciu:'RCIU', abortos:'Abortos de repetição', menopausa:'Menopausa precoce',
+  lpa50:'Lp(a) ≥50 mg/dL', pcr:'PCR-us ≥2 mg/L',
+  dur10:'DM há >10a', 'hf-dac':'HF DAC prematura', sm:'SM', has:'HAS', tabag:'Tabagismo ativo',
+  'nac-inc':'NAC incipiente', 'retino-leve':'Retinopatia leve', 'cac10-300':'CAC 10-300 UA',
+  'placa-cart':'Placa carotídea <50%', 'angio-tc':'AngioTC <50%',
+  'dm1-20':'DM1 >20a pós-18a', estenose50:'Estenose >50%', 'hipercol-grave':'Hipercol grave',
+  'nac-inst':'NAC instalada', 'retino-mod-sev':'Retinopatia mod-sev',
+  idade65:'Idade ≥65a', hcf:'HCF', 'revasc-prev':'CRM/ICP prévia', 'dm-cond':'DM', 'has-cond':'HAS',
+  'drc-cond':'DRC G3-G4', 'tabag-cond':'Tabagismo', ldl100:'LDL ≥100 apesar de TX máx', agudo2a:'Evento <2a'
+};
+const lbl = k => LABELS_DLP[k] || k;
+
+// ============================================================
+// PREVENT-ASCVD 10y (Khan 2024, Table S12A) — convenção H/M
+// ============================================================
+const PREVENT_COEFF = {
+  women: { age_per_10:0.719883, nonhdl_per_mmol:0.1176967, hdl_per_03_mmol:-0.151185,
+    sbp_lt110_per_20:-0.0835358, sbp_ge110_per_20:0.3592852, diabetes:0.8348585, smoking:0.4831078,
+    egfr_lt60:0.4864619, egfr_ge60:0.0397779, antihtn:0.2265309, statin:-0.0592374,
+    treated_sbp_ge110:-0.0395762, treated_nonhdl:0.0844423, age_x_nonhdl:-0.0567839,
+    age_x_hdl:0.0325692, age_x_sbp_ge110:-0.1035985, age_x_diabetes:-0.2417542,
+    age_x_smoking:-0.0791142, age_x_egfr_lt60:-0.1671492, constant:-3.819975 },
+  men: { age_per_10:0.7099847, nonhdl_per_mmol:0.1658663, hdl_per_03_mmol:-0.1144285,
+    sbp_lt110_per_20:-0.2837212, sbp_ge110_per_20:0.3239977, diabetes:0.7189597, smoking:0.3956973,
+    egfr_lt60:0.3690075, egfr_ge60:0.0203619, antihtn:0.2036522, statin:-0.0865581,
+    treated_sbp_ge110:-0.0322916, treated_nonhdl:0.114563, age_x_nonhdl:-0.0300005,
+    age_x_hdl:0.0232747, age_x_sbp_ge110:-0.0927024, age_x_diabetes:-0.2018525,
+    age_x_smoking:-0.0970527, age_x_egfr_lt60:-0.1217081, constant:-3.500655 }
+};
+
+// 'M' = mulher → women; 'H' = homem → men
+function preventAscvd10y(p) {
+  const c = p.sex === 'M' ? PREVENT_COEFF.women : PREVENT_COEFF.men;
+  const tc_mmol = p.totalChol/38.67, hdl_mmol = p.hdl/38.67;
+  const nonHDL_mmol = tc_mmol - hdl_mmol;
+  const age_c = (p.age-55)/10, nonHDL_c = nonHDL_mmol - 3.5, hdl_c = (hdl_mmol-1.3)/0.3;
+  const sbp_c_lt110 = (Math.min(p.sbp,110)-110)/20, sbp_c_ge110 = (Math.max(p.sbp,110)-130)/20;
+  const egfr_c_lt60 = (Math.min(p.egfr,60)-60)/-15, egfr_c_ge60 = (Math.max(p.egfr,60)-90)/-15;
+  const dm=p.diabetes?1:0, smk=p.smoker?1:0, bpm=p.bpMeds?1:0, st=p.statin?1:0;
+  const lp = c.constant + c.age_per_10*age_c + c.nonhdl_per_mmol*nonHDL_c +
+    c.hdl_per_03_mmol*hdl_c + c.sbp_lt110_per_20*sbp_c_lt110 + c.sbp_ge110_per_20*sbp_c_ge110 +
+    c.diabetes*dm + c.smoking*smk + c.egfr_lt60*egfr_c_lt60 + c.egfr_ge60*egfr_c_ge60 +
+    c.antihtn*bpm + c.statin*st + c.treated_sbp_ge110*(bpm*sbp_c_ge110) +
+    c.treated_nonhdl*(st*nonHDL_c) + c.age_x_nonhdl*age_c*nonHDL_c +
+    c.age_x_hdl*age_c*hdl_c + c.age_x_sbp_ge110*age_c*sbp_c_ge110 +
+    c.age_x_diabetes*age_c*dm + c.age_x_smoking*age_c*smk + c.age_x_egfr_lt60*age_c*egfr_c_lt60;
+  return Math.exp(lp)/(1+Math.exp(lp))*100;
+}
+
+// ============================================================
+// ESTADO
+// ============================================================
+function getChecked(sel){ return Array.from(document.querySelectorAll(sel)).filter(c => c.checked); }
+
+function classificacaoRenal() {
+  const cell = document.querySelector('.renal-cell.selected');
+  if (!cell) return null;
+  if (cell.classList.contains('cat-muito_alto')) return 'muito_alto';
+  if (cell.classList.contains('cat-alto')) return 'alto';
+  return null;
+}
+
+// DRC pela TFGe/RAC (KDIGO). O estágio G só é atribuído quando há DRC (TFGe <60 OU albuminúria A2/A3);
+// G1/G2 (TFGe ≥60) sem albuminúria NÃO é DRC. Cronicidade (≥3 meses) é julgamento clínico.
+function classificarDRC(egfr, rac) {
+  const g = !egfr ? '' : egfr >= 90 ? 'G1' : egfr >= 60 ? 'G2' : egfr >= 45 ? 'G3a' : egfr >= 30 ? 'G3b' : egfr >= 15 ? 'G4' : 'G5';
+  const alb = (!rac || rac < 30) ? 'A1' : rac <= 300 ? 'A2' : 'A3';
+  const temDRC = ['G3a','G3b','G4','G5'].includes(g) || alb !== 'A1';
+  return { estagio: temDRC ? g : '', alb, temDRC };
+}
+
+function readState() {
+  const sexSel = document.querySelector('input[name="sex"]:checked');
+  const dm2 = readStateDM2();
+  const temDM = temDiabetes(dm2); // DM2 detectada sozinha: exames, medicação ou toggle
+  // DRC automática pela TFGe/RAC (KDIGO) — ver classificarDRC.
+  const egfrV = +document.getElementById('egfr').value || null;
+  const racV = +document.getElementById('rac').value || null;
+  const drcInfo = classificarDRC(egfrV, racV);
+  const drcEstagio = drcInfo.estagio, drcAlb = drcInfo.alb, temDRC = drcInfo.temDRC;
+  return {
+    age: +document.getElementById('age').value || null,
+    sex: sexSel ? sexSel.value : null,
+    sbp: +document.getElementById('sbp').value || null,
+    dbp: +document.getElementById('dbp').value || null,
+    smoker: document.querySelector('input[name="smoker"]:checked')?.value === '1',
+    // Eventos & DCVA (compartilhado)
+    eventosMaiores: getChecked('.evento-maior'),
+    dcvaHeavy: getChecked('.dcva-heavy'),
+    // DM2 detectada automaticamente (alimenta a dislipidemia)
+    dm: temDM,
+    dmTipo: temDM ? 'DM2' : null,
+    ear: getChecked('.ear'),
+    emar: getChecked('.emar'),
+    renalCat: classificacaoRenal(),
+    // DRC automática (TFGe/RAC)
+    drc: temDRC,
+    drcEstagio,
+    drcAlb,
+    loa: document.getElementById('cond-loa').checked,
+    // Populações especiais HAS
+    icfer: document.getElementById('esp-icfer').checked,
+    dac: document.getElementById('esp-dac').checked,
+    fragil: document.getElementById('esp-fragil').checked,
+    // Alto direto DLP
+    altoDireto: getChecked('.alto-direto'),
+    // PREVENT + lipídios
+    totalChol: +document.getElementById('tc').value || null,
+    hdl: +document.getElementById('hdl').value || null,
+    ldl: +document.getElementById('ldl').value || null,
+    tg: +document.getElementById('tg').value || null,
+    egfr: egfrV,
+    ldl160: (() => { const l = +document.getElementById('ldl').value || 0; return l >= 160 && l <= 189; })(),
+    // Agravantes & cond AR
+    agrav: getChecked('.agrav'),
+    condAR: getChecked('.cond-ar'),
+    // Medicação
+    emUsoEstatina: !!(document.querySelector('input[name="estatina"]:checked') || {}).value,
+    estatina: {
+      agente: (document.querySelector('input[name="estatina"]:checked') || {}).value || '',
+      dose: +document.getElementById('estatina-dose').value || null
+    },
+    medicacoes: Array.from(document.querySelectorAll('.med-cb:checked')).map(cb => {
+      const k = cb.dataset.princ;
+      const doseEl = document.querySelector(`.med-dose[data-princ="${k}"]`);
+      const apresEl = document.querySelector(`.med-apres[data-princ="${k}"]`);
+      const cat = CATALOGO[k];
+      const mgComp = cat.mgComp ? ((apresEl && +apresEl.value) || cat.mgComp) : null;
+      const val = (doseEl && +doseEl.value) || (mgComp ? Math.max(1, Math.round(cat.semanaInicio / mgComp)) : cat.semanaInicio);
+      const dose = mgComp ? val * mgComp : val;
+      return { ...cat, princ:k, mgComp, dose, comprimidos: val };
+    }),
+    dm2
+  };
+}
+
+function readStateDM2() {
+  const num = id => { const el = document.getElementById(id); return el ? (+el.value || null) : null; };
+  const tempoSel = document.querySelector('input[name="dm2TempoDx"]:checked');
+  const peso = num('dm2-peso'), altura = num('dm2-altura');
+  const imc = (peso && altura) ? +(peso / Math.pow(altura / 100, 2)).toFixed(1) : null;
+  const emTratamento = document.querySelectorAll('.dm2-med-cb:checked').length > 0;
+  return {
+    confirmado: !!(document.getElementById('dm2-conhecido') || {}).checked || emTratamento,
+    hba1c: num('dm2-hba1c'),
+    glicJejum: num('dm2-glic-jejum'),
+    peso, altura, imc,
+    tempoDx: tempoSel ? tempoSel.value : 'cronico',
+    idosoEstrato: (document.getElementById('dm2-idoso') || {}).value || 'saudavel',
+    sintAgudo: !!(document.getElementById('dm2-sint-agudo') || {}).checked,
+    sintomas: getChecked('.dm2-sintoma').map(c => c.dataset.key),
+    distorceHba1c: !!(document.getElementById('dm2-distorce') || {}).checked,
+    complicacoes: getChecked('.dm2-compl').map(c => c.dataset.key),
+    nphEsquema: (document.getElementById('dm2-nph-esquema') || {}).value || '',
+    temGlicosimetro: !!(document.getElementById('dm2-tem-glicosimetro') || {}).checked,
+    meds: Array.from(document.querySelectorAll('.dm2-med-cb:checked')).map(cb => {
+      const k = cb.dataset.princ;
+      const doseEl = document.querySelector(`.dm2-med-dose[data-princ="${k}"]`);
+      const apresEl = document.querySelector(`.med-apres[data-princ="${k}"]`);
+      const cat = CATALOGO_DM2[k];
+      const mgComp = cat.mgComp ? ((apresEl && +apresEl.value) || cat.mgComp) : null;
+      const val = (doseEl && +doseEl.value) || (mgComp ? Math.max(1, Math.round(cat.semanaInicio / mgComp)) : cat.semanaInicio);
+      const dose = mgComp ? val * mgComp : val;
+      return { ...cat, princ:k, mgComp, dose, comprimidos: val };
+    })
+  };
+}
+
+// DM2 detectada sozinha: toggle "diabético em acompanhamento" / medicação (confirmado),
+// ou exames batendo o critério (jejum ≥126 ou HbA1c ≥6,5 confiável).
+function temDiabetes(dm2) {
+  return !!(dm2.confirmado
+    || (dm2.glicJejum && dm2.glicJejum >= 126)
+    || (dm2.hba1c && !dm2.distorceHba1c && dm2.hba1c >= 6.5));
+}
+
+function calcularPrevent(s) {
+  if (s.age < 30 || s.age > 79) return { ok:false, value:null };
+  if (!s.sex || !s.sbp || !s.totalChol || !s.hdl || !s.egfr) return { ok:false, value:null };
+  return {
+    ok: true,
+    value: preventAscvd10y({
+      sex: s.sex, age: s.age, sbp: s.sbp, totalChol: s.totalChol, hdl: s.hdl,
+      bpMeds: s.medicacoes.length > 0 ? 1 : 0,
+      statin: s.emUsoEstatina ? 1 : 0,
+      diabetes: s.dm ? 1 : 0,
+      smoker: s.smoker ? 1 : 0,
+      egfr: s.egfr
+    })
+  };
+}
+
+
+// ============================================================
+// DIRETRIZ HAS — SBC HAS 2025
+// ============================================================
+function classificarPA(sbp, dbp) {
+  if (!sbp || !dbp) return null;
+  if (sbp >= 180 || dbp >= 110) return { nivel:'estagio3', label:'HA estágio 3', cid:'I10' };
+  if (sbp >= 160 || dbp >= 100) return { nivel:'estagio2', label:'HA estágio 2', cid:'I10' };
+  if (sbp >= 140 || dbp >= 90)  return { nivel:'estagio1', label:'HA estágio 1', cid:'I10' };
+  if (sbp >= 120 || dbp >= 80)  return { nivel:'preHA', label:'Pré-hipertensão', cid:'R03.0' };
+  return { nivel:'normal', label:'PA normal', cid:null };
+}
+
+function estratificarRiscoHAS(s, prevent) {
+  const motivos = [];
+  // DCV manifesta (eventos maiores ou aterosclerose significativa)
+  if (s.eventosMaiores.length > 0) motivos.push('DCV manifesta: ' + s.eventosMaiores.map(e => lbl(e.dataset.key)).join(', '));
+  if (s.dcvaHeavy.length > 0) motivos.push('Aterosclerose significativa: ' + s.dcvaHeavy.map(e => lbl(e.dataset.key)).join(', '));
+  if (s.dm) motivos.push('Diabetes mellitus');
+  if (s.drc) motivos.push('DRC' + (s.drcEstagio ? ' ' + s.drcEstagio : ''));
+  if (s.loa) motivos.push('Lesão de órgão-alvo');
+  if (s.icfer) motivos.push('IC com FE reduzida');
+  if (s.dac) motivos.push('DAC estabelecida');
+  if (s.altoDireto.some(a => a.dataset.key === 'ldl190')) motivos.push('LDL-c ≥190 mg/dL (HCF)');
+  
+  if (motivos.length > 0) return { cat:'alto', via:'direto', motivos, prevent:null };
+  
+  if (prevent.ok) {
+    let cat;
+    if (prevent.value < 5) cat = 'baixo';
+    else if (prevent.value < 7.5) cat = 'limitrofe';
+    else if (prevent.value < 20) cat = 'intermediario';
+    else cat = 'alto';
+    return { cat, via:'prevent', prevent:prevent.value, motivos:[] };
+  }
+  
+  if (s.age >= 80) {
+    return { cat:'intermediario', via:'idoso-80', prevent:null, motivos:['Idade ≥80 anos · Quadro 4.6'] };
+  }
+  return { cat:'indef', via:'fora-faixa', prevent:null, motivos:[] };
+}
+
+function metaPAHAS(s) {
+  if (s.fragil || (s.age && s.age >= 80)) return 'PAS <140 mmHg, ao menor valor tolerado';
+  return 'PA <130/80 mmHg';
+}
+
+function temComorbidadeQueDispensaMRPA(s) {
+  // Comorbidades/condições que justificam iniciar tratamento direto na consulta
+  // sem aguardar confirmação por MRPA (porque já indicam HAS estabelecida ou
+  // alteram diretamente a conduta).
+  return s.dm || s.drc || s.loa || s.icfer || s.dac
+      || s.eventosMaiores.length > 0
+      || s.dcvaHeavy.length > 0;
+}
+
+function decidirHAS(s, pa, risco) {
+  if (!pa) return { tipo:'aguardando', titulo:'Aguardando dados', corpo:'Informe PA, idade e sexo.' };
+  const emUso = s.medicacoes.length > 0;
+  if (!emUso && pa.nivel === 'normal') return { tipo:'reavaliacao', titulo:'PA normal', corpo:'Reforçar MNM. Reavaliação anual.' };
+  if (emUso && pa.nivel === 'normal') return { tipo:'manter', titulo:'PA controlada', corpo:'Manter esquema. MRPA/MAPA em 6-12 meses.' };
+  if (pa.nivel === 'preHA') {
+    if (emUso && s.sbp < 130 && s.dbp < 80) return { tipo:'manter', titulo:'Meta atingida', corpo:'PA na meta. Manter esquema.' };
+    if (!emUso && risco.cat === 'alto') return { tipo:'mnm_3meses', titulo:'MNM por 3 meses', corpo:'Alto risco CV justifica medicação se PA ≥130/80 após 3 meses de MNM. MRPA ao final.' };
+    if (!emUso) return { tipo:'mnm_so', titulo:'MNM apenas', corpo:'Dieta DASH, restrição de sódio, atividade física, peso. Reavaliar em 6-12 meses.' };
+    return { tipo:'intensificar', titulo:'PA fora da meta', corpo:'Intensificar tratamento.' };
+  }
+  if (!emUso) {
+    // Estágio 3 sempre inicia direto + investigar urgência/2ª causa
+    if (pa.nivel === 'estagio3') {
+      return { tipo:'iniciar', titulo:'Iniciar medicação imediatamente', corpo:'Estágio 3 (≥180/110). Avaliar sinais de urgência ou emergência hipertensiva. Iniciar tratamento e investigar HAS secundária.' };
+    }
+    // Estágio 1 ou 2 com comorbidade significativa: confirmação por MRPA não muda conduta, inicia direto
+    if (temComorbidadeQueDispensaMRPA(s)) {
+      const motivo = s.dm ? 'DM' : s.drc ? 'DRC' : s.loa ? 'LOA' : s.icfer ? 'IC com FEr' : s.dac ? 'DAC' : s.eventosMaiores.length > 0 ? 'DCV manifesta' : 'aterosclerose significativa';
+      return { tipo:'iniciar', titulo:'MNM + iniciar medicação', corpo:`Comorbidade presente (${motivo}) indica tratamento direto, sem necessidade de confirmação por MRPA. Meta <130/80 mmHg.` };
+    }
+    // Estágio 1 sem comorbidade: confirmar com MRPA antes de medicar (Figura 3.3 SBC HAS 2025)
+    if (pa.nivel === 'estagio1') {
+      return { tipo:'mrpa_confirmar', titulo:'MRPA para confirmação diagnóstica', corpo:'PA estágio 1 sem comorbidade que indique tratamento direto. Solicitar MRPA por 5 dias para descartar HAS do avental branco antes de iniciar medicação. Manter MNM no intervalo.' };
+    }
+    // Estágio 2 sem comorbidade: a diretriz permite tanto iniciar quanto pedir MRPA. Optar por iniciar é defendável pela magnitude pressórica
+    return { tipo:'iniciar', titulo:'MNM + iniciar medicação', corpo:'Estágio 2 (≥160/100). Iniciar tratamento medicamentoso. MRPA pode ser solicitado em paralelo para caracterização.' };
+  }
+  return { tipo:'intensificar', titulo:'PA fora da meta', corpo:'Intensificar conforme próxima ação.' };
+}
+
+function proximaAcaoHAS(s, pa, risco, dec) {
+  if (!dec || ['aguardando','reavaliacao','mnm_so','manter','mrpa_confirmar'].includes(dec.tipo)) return null;
+  let acao;
+  if (dec.tipo === 'iniciar') acao = acaoInicialHAS(s, pa, risco);
+  else if (dec.tipo === 'mnm_3meses') acao = { titulo:'Após MNM, se PA ≥130/80', acao:'Iniciar monoterapia: losartana 50 mg/dia VO', nota:'Disponível na Farmácia Popular. Reforçar MNM no intervalo.' };
+  else acao = acaoIntensificarHAS(s, pa, risco);
+  // Cautelas
+  if (acao) {
+    const c = [];
+    if (s.fragil || (s.age && s.age >= 80)) c.push('Paciente idoso ≥80 ou frágil: iniciar com a menor dose, intervalo mínimo de 2 semanas entre incrementos, monitorar hipotensão postural. Meta de PAS <140 mmHg.');
+    if (s.drc && (s.drcEstagio === 'G4' || s.drcEstagio === 'G5')) c.push('DRC ' + s.drcEstagio + ': HCTZ perde eficácia com TFGe <30. Preferir furosemida e referenciar nefrologista.');
+    if ((s.drc && (s.drcEstagio === 'G3b' || s.drcEstagio === 'G4' || s.drcEstagio === 'G5')) || (s.renalCat === 'alto' || s.renalCat === 'muito_alto')) c.push('Monitorar K e creatinina em 1 e 4 semanas após cada ajuste de IECA/BRA ou ARM. Risco de hipercalemia elevado.');
+    if (s.dm && acao.acao && /hidroclorotiazida|HCTZ/i.test(acao.acao)) c.push('Em DM, hidroclorotiazida pode elevar glicemia e reduzir K. Reavaliar HbA1c e potássio em 4-8 semanas.');
+    if (c.length > 0) { acao = {...acao}; acao.nota = (acao.nota ? acao.nota + ' ' : '') + c.join(' '); }
+  }
+  return acao;
+}
+
+function acaoInicialHAS(s, pa, risco) {
+  const idade = s.age || 0;
+  const monoIndicada = (s.fragil || idade >= 80) || (pa.nivel === 'preHA' && risco.cat === 'alto') || (pa.nivel === 'estagio1' && risco.cat === 'baixo');
+  if (s.icfer) return { titulo:'Esquema para ICFEr', acao:'losartana 50 mg (1-0-0) + carvedilol 6,25 mg (1-0-1) + furosemida 40 mg (1-0-0) + espironolactona 25 mg (1-0-0)', nota:'Pilares de mortalidade na ICFEr; acrescentar dapagliflozina 10 mg (iSGLT2, 4º pilar). BB alternativo: metoprolol succinato 25 mg (1-0-0). Titular gradual.' };
+  const posCoronario = s.eventosMaiores.some(e => ['iam','sca'].includes(e.dataset.key));
+  if (s.dac || posCoronario) return { titulo:'Esquema com betabloqueador', acao:'atenolol 50 mg (1-0-0) + losartana 50 mg (1-0-0) + hidroclorotiazida 25 mg (1-0-0)', nota:(posCoronario ? 'Pós-IAM/SCA: betabloqueador tem benefício de mortalidade; IECA/BRA obrigatório.' : 'BB indicado na DAC estabelecida.') + ' Considerar AAS em prevenção secundária.' };
+  const baseIecaBra = (s.dm || s.drc);
+  if (monoIndicada) {
+    if (baseIecaBra) return { titulo:'Monoterapia', acao:'losartana 50 mg (1-0-0)', nota:(s.dm?'DM':'DRC') + ' obriga IECA/BRA. Monitorar K e creatinina em 1-2 semanas.' };
+    if (idade >= 65 || s.fragil) return { titulo:'Monoterapia', acao:'anlodipino 5 mg (0-0-1)', nota:'BCC com boa resposta em idosos. Monitorar edema.' };
+    return { titulo:'Monoterapia', acao:'losartana 50 mg (1-0-0)', nota:'BRA de tomada única.' };
+  }
+  if (baseIecaBra) return { titulo:'Associação dupla', acao:'losartana 50 mg (1-0-0) + hidroclorotiazida 25 mg (1-0-0)', nota:'IECA/BRA obrigatório por DM ou DRC.' };
+  return { titulo:'Associação dupla', acao:'losartana 50 mg (1-0-0) + hidroclorotiazida 25 mg (1-0-0)', nota:'Estratégia padrão SBC 2025.' };
+}
+
+function acaoIntensificarHAS(s, pa, risco) {
+  const meds = s.medicacoes;
+  const classes = new Set(meds.map(m => m.classe === 'DIU-alça' ? 'DIU' : m.classe));
+  const n = classes.size;
+  const naoOtim = meds.filter(m => (m.dose || 0) < m.doseMax);
+  const titular = m => { const nova = Math.min(m.doseMax, (m.dose || m.doseMin) * 2); return `${m.nome.toLowerCase()} para ${nova} mg/dia`; };
+
+  if (n === 1) {
+    const m = meds[0];
+    if (m.dose && m.dose < m.doseMax / 2) return { titulo:'Otimizar dose antes de associar', acao:titular(m), nota:'Dobrar a dose traz ganho modesto (3-4 mmHg). Reavaliar em 2-4 semanas com MRPA.', verbo:'titular' };
+    const ativa = m.classe;
+    if (ativa === 'IECA' || ativa === 'BRA') {
+      if (s.dm) return { titulo:'Adicionar BCC (preferível em DM)', acao:'anlodipino 5 mg (0-0-1)', nota:'IECA/BRA + BCC tem menos efeito metabólico que com tiazídico.', verbo:'associar' };
+      return { titulo:'Adicionar tiazídico', acao:'hidroclorotiazida 25 mg (1-0-0)', nota:'Combinação clássica. Monitorar K em 2-4 semanas.', verbo:'associar' };
+    }
+    if (ativa === 'BCC' || ativa === 'DIU') return { titulo:'Adicionar IECA ou BRA', acao:'losartana 50 mg (1-0-0)', nota:'Em DRC, monitorar creatinina e K.', verbo:'associar' };
+    return { titulo:'Associação dupla', acao:'hidroclorotiazida 25 mg (1-0-0) ou anlodipino 5 mg (0-0-1)', nota:'Padrão SBC 2025.', verbo:'associar' };
+  }
+  if (n === 2) {
+    if (naoOtim.length > 0) { const m = naoOtim[0]; return { titulo:'Otimizar doses antes da tripla', acao:titular(m), nota:'A diretriz orienta otimizar antes de adicionar 3ª classe. MRPA em 4 semanas.', verbo:'titular' }; }
+    if (classes.has('IECA') || classes.has('BRA')) {
+      if (!classes.has('BCC')) return { titulo:'Tripla terapia', acao:'anlodipino 5 mg (0-0-1)', nota:'Tripla padrão: IECA/BRA + BCC + tiazídico.', verbo:'associar' };
+      if (!classes.has('DIU')) return { titulo:'Tripla terapia', acao:'hidroclorotiazida 25 mg (1-0-0)', nota:'Tripla padrão SBC 2025.', verbo:'associar' };
+    }
+    return { titulo:'Tripla terapia', acao:'IECA/BRA, BCC ou tiazídico conforme classe ausente', nota:'Padrão SBC 2025: IECA/BRA + BCC + tiazídico.', verbo:'associar' };
+  }
+  if (n >= 3) {
+    const temEspiro = meds.some(m => m.princ === 'espiro');
+    if (naoOtim.length > 0) { const m = naoOtim[0]; return { titulo:'Otimizar doses antes de 4ª droga', acao:titular(m), nota:'Otimizar antes de diagnosticar HA resistente.', verbo:'titular' }; }
+    if (!temEspiro && n === 3) {
+      let nota = 'Espironolactona como 4ª droga (PATHWAY-2). Monitorar K e creatinina em 1 e 4 semanas.';
+      if (s.drc && ['G3b','G4','G5'].includes(s.drcEstagio)) nota = 'Cautela em DRC G3b+: iniciar 12,5 mg em dias alternados. Considerar nefrologista.';
+      return { titulo:'HA resistente: espironolactona', acao:'espironolactona 25 mg (1-0-0)', nota, verbo:'associar' };
+    }
+    return { titulo:'HA resistente: referência', acao:'encaminhar à cardiologia para investigar HA secundária', nota:'4+ classes incluindo ARM com PA fora da meta. Investigar hiperaldosteronismo, estenose renal, AOS, feocromocitoma.', verbo:'encaminhar' };
+  }
+  return null;
+}
+
+
+// ============================================================
+// DIRETRIZ DISLIPIDEMIA — SBC 2025
+// ============================================================
+// Metas estruturadas: valores numéricos; a unidade é montada na exibição.
+const UNID_LIPIDIO = 'mg/dL';
+const METAS_DLP = {
+  baixo:         { ldl:115, nhdl:145, red:'≥30%' },
+  intermediario: { ldl:100, nhdl:130, red:'≥30%' },
+  alto:          { ldl:70,  nhdl:100, red:'≥50%' },
+  muito_alto:    { ldl:50,  nhdl:80,  red:'≥50%' },
+  extremo:       { ldl:40,  nhdl:70,  red:'≥50%' }
+};
+// metaTxt(50, true) -> "<50 mg/dL" ; metaTxt(50, false) -> "<50"
+function metaTxt(v, comUnidade) { return '<' + v + (comUnidade ? ' ' + UNID_LIPIDIO : ''); }
+
+// Condutas presas ao arsenal real da APS (skill disponibilidade-mfc):
+// sinvastatina (U/FP) → atorvastatina (LME, o MFC inicia) → encaminhar.
+// Ezetimiba e anti-PCSK9 não são dispensados em nenhuma via local.
+const CONDUTA_DLP = {
+  baixo: { titulo:'MEV como base', acao:'MEV. Estatina se LDL ≥30 acima da meta: sinvastatina 20 a 40 mg/noite (U/FP).', nota:'Baixa-moderada intensidade. Pedir TGP e CK basais.' },
+  intermediario: { titulo:'MEV + estatina se fora da meta', acao:'MEV. Estatina moderada se LDL ≥30 acima da meta: sinvastatina 40 mg/noite (FP).', nota:'Se não atingir meta, subir para atorvastatina 20 a 40 mg por LME (o MFC inicia). Pedir TGP e CK basais.' },
+  alto: { titulo:'Alta intensidade (atorvastatina)', acao:'Atorvastatina 20 a 40 mg por LME como alvo (alta intensidade, PCDT de dislipidemia, o MFC inicia). Sinvastatina 40 mg/noite (FP) só como ponte até liberar o LME.', nota:'Meta de redução ≥50% do LDL. Sinvastatina é moderada e não atinge a meta sozinha. Ezetimiba não é dispensada na APS. Pedir TGP e CK basais.' },
+  muito_alto: { titulo:'Alta intensidade + encaminhar', acao:'Atorvastatina (LME) como alvo, sinvastatina 40 (FP) como ponte. Encaminhar à cardiologia para ezetimiba/anti-PCSK9 (fora do elenco local).', nota:'Meta LDL <50 e redução ≥50%. Pedir TGP e CK basais.' },
+  extremo: { titulo:'Alta intensidade + encaminhar', acao:'Maximizar atorvastatina (LME), iniciando sinvastatina 40 (FP) como ponte. Encaminhar à cardiologia para terapia adicional (ezetimiba, anti-PCSK9, inclisirana), não dispensadas localmente.', nota:'Meta LDL <40 e redução ≥50%. Pedir TGP e CK basais.' }
+};
+
+function estratificarDLP(s, prevent) {
+  const razoes = [];
+  let cat = 'pendente';
+  
+  // Idade limite SBC dislipidemia para DM
+  const ehMulher = s.sex === 'M';
+  const ehHomem = s.sex === 'H';
+  
+  // Contar EAR/EMAR contando o submódulo renal
+  let earCount = s.ear.length, emarCount = s.emar.length;
+  if (s.renalCat === 'alto') earCount++;
+  if (s.renalCat === 'muito_alto') emarCount++;
+  
+  // PASSO 1: Evento prévio
+  const eventos = s.eventosMaiores;
+  if (eventos.length > 0) {
+    const evNomes = eventos.map(e => lbl(e.dataset.key));
+    const ehExtremo = eventos.length >= 2 || (eventos.length >= 1 && s.condAR.length >= 2);
+    if (ehExtremo) {
+      cat = 'extremo';
+      if (eventos.length >= 2) razoes.push('Múltiplos eventos CV maiores: ' + evNomes.join(', '));
+      else razoes.push(`1 evento maior (${evNomes.join(', ')}) + ${s.condAR.length} condições de alto risco`);
+    } else {
+      cat = 'muito_alto';
+      razoes.push('Evento CV maior prévio: ' + evNomes.join(', '));
+    }
+    return { cat, razoes, prevent: prevent.ok ? prevent.value : null };
+  }
+  
+  // PASSO 2: Aterosclerose significativa (heavy)
+  if (s.dcvaHeavy.length > 0) {
+    cat = 'muito_alto';
+    razoes.push('Aterosclerose significativa: ' + s.dcvaHeavy.map(e => lbl(e.dataset.key)).join(', '));
+    return { cat, razoes, prevent: prevent.ok ? prevent.value : null };
+  }
+  
+  // PASSO 3: DM com fluxo próprio
+  if (s.dm && s.dmTipo) {
+    const limiar = ehHomem ? 50 : 56;
+    if (emarCount >= 1 || earCount >= 3) {
+      cat = 'muito_alto';
+      const m = [];
+      if (emarCount >= 1) {
+        const nomes = s.emar.map(e => lbl(e.dataset.key));
+        if (s.renalCat === 'muito_alto') nomes.push('EMAR renal');
+        m.push('EMAR (' + nomes.join(', ') + ')');
+      }
+      if (earCount >= 3) {
+        const nomes = s.ear.map(e => lbl(e.dataset.key));
+        if (s.renalCat === 'alto') nomes.push('EAR renal');
+        m.push(earCount + ' EAR (' + nomes.join(', ') + ')');
+      }
+      razoes.push(`${s.dmTipo} com ${m.join(' e ')}`);
+    } else if (earCount >= 1) {
+      cat = 'alto';
+      const nomes = s.ear.map(e => lbl(e.dataset.key));
+      if (s.renalCat === 'alto') nomes.push('EAR renal');
+      razoes.push(`${s.dmTipo} com ${earCount} EAR (${nomes.join(', ')})`);
+    } else if (s.age && s.age >= limiar && (ehHomem || ehMulher)) {
+      cat = 'alto';
+      razoes.push(`${s.dmTipo} em ${ehHomem ? 'homem' : 'mulher'} ≥${limiar} anos, sem EAR/EMAR`);
+    } else if (s.age && s.age < limiar && (ehHomem || ehMulher)) {
+      cat = 'intermediario';
+      razoes.push(`${s.dmTipo} em ${ehHomem ? 'homem' : 'mulher'} <${limiar} anos, sem EAR/EMAR`);
+    } else {
+      cat = 'intermediario';
+      razoes.push(`${s.dmTipo} sem EAR/EMAR, idade/sexo não informados`);
+    }
+    return { cat, razoes, prevent: prevent.ok ? prevent.value : null };
+  }
+  
+  // PASSO 4: Critérios diretos de Alto
+  if (s.altoDireto.length > 0) {
+    cat = 'alto';
+    razoes.push('Critério direto de Alto: ' + s.altoDireto.map(e => lbl(e.dataset.key)).join(', '));
+    return { cat, razoes, prevent: prevent.ok ? prevent.value : null };
+  }
+  
+  // PASSO 5: PREVENT + agravantes
+  if (prevent.ok) {
+    const r = prevent.value;
+    const agravNomes = s.agrav.map(a => lbl(a.dataset.key));
+    if (r >= 20) {
+      cat = 'alto';
+      razoes.push(`PREVENT ${r.toFixed(1)}% (≥20%)`);
+    } else if (r >= 5) {
+      if (s.agrav.length > 0) {
+        cat = 'alto';
+        razoes.push(`PREVENT ${r.toFixed(1)}% reclassificado para Alto por agravante(s): ${agravNomes.join(', ')}`);
+      } else {
+        cat = 'intermediario';
+        razoes.push(`PREVENT ${r.toFixed(1)}% (5 a <20%), sem agravantes`);
+      }
+    } else {
+      if (s.agrav.length > 0 || s.ldl160) {
+        cat = 'intermediario';
+        const m = [];
+        if (s.ldl160) m.push('LDL 160-189 mg/dL');
+        if (s.agrav.length > 0) m.push('agravante(s): ' + agravNomes.join(', '));
+        razoes.push(`PREVENT ${r.toFixed(1)}% reclassificado por ${m.join(' e ')}`);
+      } else {
+        cat = 'baixo';
+        razoes.push(`PREVENT ${r.toFixed(1)}% (<5%), sem agravantes nem LDL 160-189`);
+      }
+    }
+    return { cat, razoes, prevent: r };
+  }
+  
+  return { cat:'pendente', razoes:[], prevent:null };
+}
+
+
+// ============================================================
+// GERAÇÃO #A E #P
+// ============================================================
+// #A enxuto: 1 = HAS, 2 = Dislipidemia, 3 = comorbidades. CID vai para o mostrador.
+function gerarA(s, pa, riscoHAS, dlpResult, decHAS, dm2) {
+  if (!s.age || !pa) return '';
+  const linhas = [];
+  let n = 1;
+  const emUso = s.medicacoes.length > 0;
+  const estagio = ['estagio1','estagio2','estagio3'].includes(pa.nivel);
+  const labelsRisco = { baixo:'baixo risco CV', limitrofe:'risco CV limítrofe', intermediario:'risco CV intermediário', alto:'alto risco CV' };
+  const pct = v => v.toFixed(1).replace('.', ',');
+  const sufRisco = () => {
+    if (!labelsRisco[riscoHAS.cat]) return '';
+    let t = 'com ' + labelsRisco[riscoHAS.cat];
+    if (riscoHAS.prevent != null) t += ` (PREVENT ${pct(riscoHAS.prevent)})`;
+    else if (riscoHAS.cat === 'alto' && riscoHAS.via === 'direto') {
+      const m = (riscoHAS.motivos || [])[0] || '';
+      if (m) { const p = m.split(':'); t += ` (${(p.length > 1 ? p.slice(1).join(':') : p[0]).trim()})`; }
+    }
+    return t;
+  };
+
+  // 1 — HAS
+  let temHASlinha = false;
+  if (decHAS && decHAS.tipo === 'mrpa_confirmar') {
+    let txt = `PA elevada (${s.sbp}/${s.dbp} mmHg, ${pa.label.replace('HA ','').toLowerCase()}), em investigação com MRPA`;
+    const r = sufRisco(); if (r) txt += ', ' + r;
+    linhas.push(`${n++}. ${txt}`); temHASlinha = true;
+  } else if (emUso || estagio) {
+    let base = emUso
+      ? ((s.sbp < 130 && s.dbp < 80) ? 'HAS controlada' : (estagio ? `HAS ${pa.label.replace('HA ','').toLowerCase()}` : 'HAS parcialmente controlada'))
+      : `HAS ${pa.label.replace('HA ','').toLowerCase()}`;
+    const r = sufRisco();
+    linhas.push(`${n++}. ${base}${r ? ', ' + r : ''}`); temHASlinha = true;
+  } else if (pa.nivel === 'preHA') {
+    const r = sufRisco();
+    linhas.push(`${n++}. ${pa.label}${r ? ', ' + r : ''}`); temHASlinha = true;
+  }
+
+  // 2 — Dislipidemia
+  if (dlpResult && dlpResult.cat !== 'pendente') {
+    const labels = { baixo:'baixo risco CV', intermediario:'risco CV intermediário', alto:'alto risco CV', muito_alto:'muito alto risco CV', extremo:'risco CV extremo' };
+    let linha = `Dislipidemia, com ${labels[dlpResult.cat]}`;
+    if (!temHASlinha && dlpResult.prevent != null && dlpResult.razoes[0] && dlpResult.razoes[0].includes('PREVENT')) {
+      linha += ` (PREVENT ${pct(dlpResult.prevent)})`;
+    }
+    linhas.push(`${n++}. ${linha}`);
+  }
+
+  // 3 — DM2 / comorbidades
+  const comorb = [];
+  if (s.dm && s.dmTipo === 'DM2' && dm2 && dm2.dx && dm2.dx.status === 'dm2') {
+    let l = 'DM2';
+    if (s.dm2.hba1c) l += `, HbA1c ${String(s.dm2.hba1c).replace('.', ',')}% (meta ${dm2.meta.alvoTxt})`;
+    comorb.push(l);
+  } else if (s.dm && s.dmTipo) {
+    const grau = (s.emar.length > 0 || s.renalCat === 'muito_alto') ? ' com EMAR' : ((s.ear.length > 0 || s.renalCat === 'alto') ? ' com EAR' : '');
+    comorb.push(`${s.dmTipo}${grau}`);
+  }
+  if (s.drc) comorb.push(`DRC${s.drcEstagio ? ' ' + s.drcEstagio : ''} ${s.drcAlb}`);
+  if (comorb.length > 0) linhas.push(`${n++}. ${comorb.join('. ')}`);
+
+  return linhas.join('\n');
+}
+
+// CIDs ativos para o mostrador de registro
+function cidsAtivos(s, pa, dlpResult, decHAS, dm2) {
+  const cids = [];
+  if (pa) {
+    if (decHAS && decHAS.tipo === 'mrpa_confirmar') cids.push({ code:'R03.0', label:'PA elevada' });
+    else if (['estagio1','estagio2','estagio3'].includes(pa.nivel) || s.medicacoes.length > 0) cids.push({ code:'I10', label:'HAS' });
+    else if (pa.nivel === 'preHA') cids.push({ code:'R03.0', label:'Pré-HAS' });
+  }
+  if (dlpResult && dlpResult.cat !== 'pendente') cids.push({ code:'E78.5', label:'Dislipidemia' });
+  if (dm2 && dm2.cid) cids.push(dm2.cid);
+  else if (s.dm && s.dmTipo) cids.push({ code: s.dmTipo === 'DM1' ? 'E10' : 'E11', label:s.dmTipo });
+  if (s.drc) {
+    const map = { G1:'N18.1', G2:'N18.2', G3a:'N18.3', G3b:'N18.3', G4:'N18.4', G5:'N18.5' };
+    cids.push({ code: map[s.drcEstagio] || 'N18.9', label:'DRC' + (s.drcEstagio ? ' ' + s.drcEstagio : '') });
+  }
+  return cids;
+}
+
+// #P unificado. Numeração dinâmica na ordem HAS → dislipidemia → DM2:
+// só entram os itens presentes, sem pular números (não começa no 2 se faltar HAS).
+function gerarPlano(s, pa, riscoHAS, decHAS, acaoHAS, dlpResult, dm2) {
+  const partes = [];
+  const has = planoHAS(s, pa, decHAS, acaoHAS);
+  if (has) partes.push(has);
+  const dlp = planoDLP(s, dlpResult);
+  if (dlp) partes.push(dlp);
+  const dm = planoDM2(s, dm2);
+  if (dm) partes.push(dm);
+  return partes.map((t, i) => `${i + 1}. ${t}`).join('\n');
+}
+
+function planoHAS(s, pa, decHAS, acaoHAS) {
+  if (!pa || !decHAS) return '';
+  const t = decHAS.tipo;
+  if (t === 'iniciar' && acaoHAS) return `Prescrevo ${acaoHAS.acao}. Solicito MRPA. Oriento MEV. Solicito labs.`;
+  if (t === 'intensificar' && acaoHAS) {
+    const v = acaoHAS.verbo;
+    let frase;
+    if (v === 'titular') frase = `Otimizo ${acaoHAS.acao}`;
+    else if (v === 'encaminhar') frase = acaoHAS.acao.charAt(0).toUpperCase() + acaoHAS.acao.slice(1);
+    else frase = `Associo ${acaoHAS.acao}`;
+    return `${frase}. Solicito MRPA.`;
+  }
+  if (t === 'mrpa_confirmar') return `Solicito MRPA para confirmar o diagnóstico. Oriento MEV. Solicito labs.`;
+  if (t === 'mnm_3meses') return `Oriento MEV por 3 meses; se PA ≥130/80, inicio losartana 50 mg (1-0-0). Solicito MRPA.`;
+  if (t === 'mnm_so') return `Oriento MEV. Reavalio em 6 a 12 meses.`;
+  if (t === 'manter') return `Mantenho o esquema atual (PA na meta). Reavalio com MRPA/MAPA.`;
+  if (t === 'reavaliacao') return `Reforço MEV. Reavalio anualmente.`;
+  return '';
+}
+
+function planoDLP(s, dlpResult) {
+  if (!dlpResult || dlpResult.cat === 'pendente') return '';
+  const cat = dlpResult.cat;
+  const metaLdl = metaTxt(METAS_DLP[cat].ldl, false);
+  const altoRisco = (cat === 'alto' || cat === 'muito_alto' || cat === 'extremo');
+  // sinvastatina + anlodipino: anlodipino inibe CYP3A4, limite de sinvastatina 20 mg/dia
+  const temAnlod = s.medicacoes.some(m => m.princ === 'anlod');
+  const sinva = mg => { const real = temAnlod ? Math.min(mg, 20) : mg; return `sinvastatina 20 mg (0-0-${Math.max(1, Math.round(real / 20))})`; };
+
+  // Ramo de triglicerídeos (item 4)
+  let tg = '';
+  if (s.tg >= 500) tg = ` TG ${s.tg}: dieta restrita em gordura, álcool zero e inicio fibrato por LME (fenofibrato se associado à estatina; risco de pancreatite).`;
+  else if (s.tg >= 150) tg = ` TG ${s.tg}: reforço MEV; alvo terapêutico é o não-HDL.`;
+
+  let base;
+  if (s.emUsoEstatina) {
+    const jaAtorva = s.estatina.agente === 'atorva';
+    const nome = jaAtorva ? 'atorvastatina' : 'sinvastatina';
+    const dl = s.estatina.dose ? ` ${s.estatina.dose} mg` : '';
+    let acerto = '';
+    if (!jaAtorva && temAnlod && (s.estatina.dose || 0) > 20) acerto = ' Ajusto a sinvastatina para 20 mg pela interação com anlodipino.';
+    let extra = '';
+    if (altoRisco && !jaAtorva) extra = ' Solicito atorvastatina por LME (alta intensidade) para atingir a meta.';
+    if (cat === 'muito_alto' || cat === 'extremo') extra += ' Encaminho à cardiologia se fora da meta.';
+    base = `Mantenho ${nome}${dl}; reavalio à meta (LDL ${metaLdl}).${acerto}${extra}`;
+  } else if (cat === 'baixo') {
+    base = `Oriento MEV; estatina se LDL ≥30 acima da meta (${sinva(20)}).`;
+  } else if (cat === 'intermediario') {
+    base = `Oriento MEV, plano de iniciar ${sinva(40)}.`;
+  } else {
+    // alto/muito_alto/extremo: a meta (≥50%) exige alta intensidade = atorvastatina (LME).
+    // Sinvastatina 40 é só intensidade moderada, entra como ponte explícita até o LME.
+    const ponte = `ponte com ${sinva(40)} até a liberação`;
+    if (cat === 'alto') base = `Oriento MEV; solicito atorvastatina por LME (alta intensidade), ${ponte}.`;
+    else base = `Oriento MEV; solicito atorvastatina por LME e encaminho à cardiologia, ${ponte}.`;
+  }
+  const secundaria = s.eventosMaiores.length > 0 || s.dcvaHeavy.length > 0;
+  const aas = secundaria ? ' Prescrevo AAS 100 mg (0-1-0) — prevenção secundária.' : '';
+  return `${base}${tg}${aas} Solicito labs.`;
+}
+
+
+// ============================================================
+// DIRETRIZ DM2 — diagnóstico, metas, risco CV, complicações (spec_dm2_aps.md)
+// ============================================================
+const DM2_LIM = { jejumDM:126, jejumPreMin:100, jejumPreMax:125, a1cDM:6.5, a1cPreMin:5.7, a1cPreMax:6.4 };
+
+// Diagnóstico a partir de glicemia de jejum + HbA1c (+ sintomas). Sem TTGO/aleatória.
+function diagnosticarDM2(s) {
+  const d = s.dm2 || {};
+  if (d.confirmado) return { status:'dm2', via:'confirmado', razoes:[(d.meds && d.meds.length) ? 'Em tratamento antidiabético' : 'Diabético em acompanhamento'] };
+  const gj = d.glicJejum, a1c = d.hba1c, a1cOk = !d.distorceHba1c;
+  const sintomatico = (d.sintomas || []).length > 0;
+  if (!gj && !a1c) return { status:'pendente', via:null, razoes:[] };
+  const jejumDM = gj >= DM2_LIM.jejumDM, a1cDM = a1cOk && a1c >= DM2_LIM.a1cDM;
+  const jejumPre = gj >= DM2_LIM.jejumPreMin && gj <= DM2_LIM.jejumPreMax;
+  const a1cPre = a1cOk && a1c >= DM2_LIM.a1cPreMin && a1c <= DM2_LIM.a1cPreMax;
+
+  // Sintomático: sintomas + 1 critério no nível de DM já confirma
+  if (sintomatico && (jejumDM || a1cDM))
+    return { status:'dm2', via:'sintomatica', razoes:[`Sintomas + ${jejumDM ? `jejum ${gj} ≥126` : `HbA1c ${a1c} ≥6,5`}`] };
+
+  // Assintomático: dois critérios (ou repetir o alterado)
+  const nDM = (jejumDM ? 1 : 0) + (a1cDM ? 1 : 0);
+  if (nDM >= 2) return { status:'dm2', via:'assintomatica', razoes:['Jejum ≥126 e HbA1c ≥6,5'] };
+  if (nDM === 1) return { status:'pendente', via:'assintomatica', razoes:['Um critério alterado: confirmar com o segundo exame (ou repetir)'], examesSugeridos:['repetir o exame alterado'] };
+  if (jejumPre || a1cPre) return { status:'pre_dm', via:'assintomatica', razoes:[jejumPre ? `Jejum ${gj} (100-125)` : `HbA1c ${a1c} (5,7-6,4)`] };
+  if (gj || (a1c && a1cOk)) return { status:'excluido', via:'assintomatica', razoes:['Exames normais; monitorar'] };
+  return { status:'pendente', via:null, razoes:[] };
+}
+
+// Meta de HbA1c individualizada (Quadro 6)
+function metaHbA1c(s) {
+  const idoso = (s.age||0) >= 60;
+  const e = (s.dm2||{}).idosoEstrato;
+  if (idoso) {
+    if (e === 'muito') return { alvo:null, alvoTxt:'evitar hipo/hiperglicemia sintomática', jejum:'100-180' };
+    if (e === 'comprometido') return { alvo:8.0, alvoTxt:'< 8,0%', jejum:'90-150' };
+    return { alvo:7.5, alvoTxt:'< 7,5%', jejum:'80-130' };
+  }
+  return { alvo:7.0, alvoTxt:'< 7,0%', jejum:'80-130' };
+}
+
+// Risco CV do DM2 (Seção 11.3): informativo
+function estratificarDM2CV(s) {
+  const dcva = s.eventosMaiores.length>0 || s.dac || s.icfer || s.dcvaHeavy.length>0;
+  return dcva ? { cat:'muito_alto', motivo:'DM2 com DCVA' } : { cat:'alto', motivo:'todo DM2 = alto risco CV' };
+}
+
+// Complicações (explícitas + auto a partir de dados já coletados) e CID E11.x
+function complicacoesDM2(s) {
+  const c = new Set((s.dm2 && s.dm2.complicacoes) || []);
+  if (s.renalCat || (s.drcAlb && s.drcAlb !== 'A1')) c.add('renal');
+  if (s.eventosMaiores.some(e => e.dataset.key === 'dap')) c.add('circ');
+  return [...c];
+}
+function cidDM2(s, dx) {
+  if (!dx || dx.status === 'pendente' || dx.status === 'excluido') return null;
+  if (dx.status === 'pre_dm') return { code:'R73.0', label:'Pré-diabetes' };
+  const baseE = (s.dmTipo === 'DM1') ? 'E10' : 'E11';
+  const compl = complicacoesDM2(s);
+  if (compl.length === 0) return { code:`${baseE}.9`, label:'DM2' };
+  if (compl.length >= 2) return { code:`${baseE}.7`, label:'DM2 múltiplas' };
+  const mapa = { renal:`${baseE}.2`, oftalmica:`${baseE}.3`, neuro:`${baseE}.4`, circ:`${baseE}.5` };
+  return { code: mapa[compl[0]] || `${baseE}.8`, label:'DM2 ' + (DM2_COMPL_LABEL[compl[0]] || '') };
+}
+
+// Elegibilidade da dapagliflozina (Seção 8). Reaproveita os dados de CV já coletados.
+function dapagliflozinaElegivel(s) {
+  const dcva = s.eventosMaiores.some(e => ['iam','avc','dap','sca'].includes(e.dataset.key)) || s.dac
+            || s.dcvaHeavy.some(e => ['revasc','obstr50'].includes(e.dataset.key));
+  const critA = (s.age||0) >= 40 && dcva;
+  const temHAS = (s.sbp>=140 || s.dbp>=90) || s.medicacoes.length > 0;
+  const temDislip = (s.hdl && s.hdl<=35) || (s.tg && s.tg>=250) || s.emUsoEstatina || (s.altoDireto && s.altoDireto.length>0);
+  const altoRiscoCV = temHAS || temDislip || s.smoker;
+  const critB = (((s.sex==='H') && s.age>=55) || ((s.sex==='M') && s.age>=60)) && altoRiscoCV;
+  // Critério renal — proteção do iSGLT2 (DAPA-CKD): DRC com TFGe 25-60 ou albuminúria (A2/A3).
+  const critC = !!((s.egfr && s.egfr >= 25 && s.egfr < 60) || s.drcAlb === 'A2' || s.drcAlb === 'A3');
+  // IC com FE reduzida — benefício do iSGLT2 na IC-FEr (independe de idade/diabetes).
+  const critIC = !!s.icfer;
+  return { elegivel: critA || critB || critC || critIC, critA, critB, critC, critIC };
+}
+
+// Ajuste/segurança renal por TFGe (Quadro 11 / Apêndice A)
+function ajusteRenalDM2(egfr) {
+  if (!egfr) return {};
+  return {
+    metformina: egfr < 30 ? 'suspender' : (egfr <= 45 ? 'máx 1 g/dia' : 'plena'),
+    dapa: egfr < 25 ? 'não iniciar' : (egfr < 45 ? 'menor eficácia' : 'ok'),
+    gliclazida: egfr < 30 ? 'cautela/dose reduzida' : 'ok',
+    glibenclamida: egfr < 30 ? 'contraindicada' : 'ok'
+  };
+}
+
+// Conduta farmacológica (Figura 2): gate de insulina, Ramo A/B, próximo passo
+function condutaDM2(s, dx, meta) {
+  if (!dx || dx.status !== 'dm2') return null;
+  const d = s.dm2, a1c = d.hba1c, gj = d.glicJejum;
+  const meds = d.meds || [], tem = p => meds.some(m => m.princ === p);
+  const temMetf = tem('metforminaXR') || tem('metformina'), temSU = tem('gliclazida') || tem('glibenclamida');
+  const temDapa = tem('dapagliflozina'), temInsulina = ['nph','aiap','regular','aiar'].some(tem);
+  const idoso = (s.age||0) >= 60, renal = ajusteRenalDM2(s.egfr);
+
+  // Gate de insulina imediata (Figura 2 nota b / Seção 9.1)
+  if (((a1c && a1c >= 9) || (gj && gj >= 250) || d.sintAgudo) && !temInsulina)
+    return { etapa:'insulina', rotulo:'Insulinoterapia', acao:'iniciar insulinoterapia (gatilho)', gate:true, nota:'Gatilho (Curitiba): HbA1c ≥9, glicemia de jejum ≥250 ou hiperglicemia aguda/internação.' };
+
+  // Na meta?
+  const naMeta = meta.alvo == null ? true : (a1c ? a1c < meta.alvo : null);
+  if (naMeta === true && (temMetf||temSU||temDapa||temInsulina))
+    return { etapa:'manter', rotulo:'Manter esquema', acao:'manter o esquema atual', planoTxt:'Mantenho o esquema (HbA1c na meta)', nota:`HbA1c na meta (${meta.alvoTxt}).` };
+
+  // Ramo A: dx <3m E sem fator de risco E ainda sem fármaco -> MEV isolada
+  const fatorRisco = (d.imc && d.imc>=30) || s.smoker || ((s.sbp>=140||s.dbp>=90)||s.medicacoes.length>0)
+                  || (s.hdl&&s.hdl<=35) || (s.tg&&s.tg>=250) || s.eventosMaiores.length>0;
+  if (d.tempoDx === 'novo' && !fatorRisco && !temMetf && !temSU && !temDapa && !temInsulina)
+    return { etapa:'mev', rotulo:'MEV isolada', acao:'MEV por 3 meses e reavaliar HbA1c', planoTxt:'Oriento MEV por 3 meses e reavalio HbA1c', nota:'Diagnóstico recente sem fator de risco (Ramo A).' };
+
+  // Escada: metformina → dapagliflozina (se benefício cardiorrenal) → sulfonilureia → insulina
+  if (!temMetf && renal.metformina !== 'suspender')
+    return { etapa:'metformina', rotulo:'Metformina XR', acao:'metformina XR 500 mg (0-0-1); titular até 2000 mg/dia', planoTxt:'Inicio metformina XR 500 mg (0-0-1) e titulo até 2000 mg',
+      nota: (renal.metformina && renal.metformina !== 'plena') ? `Ajuste renal: ${renal.metformina}.` : '1ª escolha; dose única no jantar.' };
+  const dapa = dapagliflozinaElegivel(s);
+  const podeDapa = dapa.elegivel && (s.egfr ? s.egfr >= 25 : true);
+  if (podeDapa && !temDapa) {
+    const letra = dapa.critA ? 'A' : (dapa.critB ? 'B' : (dapa.critC ? 'renal' : 'IC-FEr'));
+    return { etapa:'dapagliflozina', rotulo:'Dapagliflozina', acao:'dapagliflozina 10 mg (1-0-0)', planoTxt:'Associo dapagliflozina 10 mg (1-0-0)',
+      nota:`Elegível (critério ${letra}); benefício cardiovascular e renal.` };
+  }
+  if (!temSU)
+    return { etapa:'sulfonilureia', rotulo:'Sulfonilureia', acao:'gliclazida MR 30 mg (1-0-0)', planoTxt:'Associo gliclazida MR 30 mg (1-0-0)',
+      nota: idoso ? 'Gliclazida MR (glibenclamida não recomendada no idoso).' : 'Gliclazida MR preferível (menor hipoglicemia).' };
+  return { etapa:'insulina', rotulo:'Insulinoterapia', acao:'iniciar insulinoterapia', gate:false, nota:'Orais otimizados sem meta; intensificar com insulina.' };
+}
+
+// Insulinoterapia (Seção 9 / Figura 3): recomendação computada a partir do esquema atual
+function insulinaDM2(s) {
+  const d = s.dm2, meds = d.meds || [], peso = d.peso, gj = d.glicJejum;
+  const soma = ps => meds.filter(m => ps.includes(m.princ)).reduce((a, m) => a + (m.dose || 0), 0);
+  const nph = soma(['nph']), regular = soma(['regular', 'aiar']);
+  const doseBasal = nph + soma(['aiap']), doseTotal = doseBasal + regular;
+  const temBasal = doseBasal > 0, temBolus = regular > 0, ini = peso ? Math.round(0.15 * peso) : 10;
+  if (!temBasal && !temBolus) {
+    if ((s.age || 0) >= 70) return { fase:'início (≥70)', txt:`iniciar Insulina Glargina ${ini} U 1x/dia em horário fixo (projeto Curitiba); titular pela glicemia de jejum (+1 U se >130, −2 U se <80). Prescrever caneta + refil e telerregular CANETA GLARGINA.` };
+    return { fase:'início', txt:`iniciar NPH ${ini} U ao deitar (bedtime); titular +2 U a cada 3 dias até a glicemia de jejum 80-130.` };
+  }
+  const jejumNoAlvo = gj ? (gj >= 80 && gj <= 130) : null;
+  if (temBasal && !temBolus) {
+    if (jejumNoAlvo === false) return { fase:'titular basal', txt:'titular a basal +2 U a cada 3 dias até a glicemia de jejum 80-130 (ajustar o jejum antes de acrescentar prandial).' };
+    if (nph >= 30) return { fase:'convencional clássico', txt:esquemaClassicoInsulina(peso, doseTotal) };
+    return { fase:'basal-plus', txt:'jejum no alvo e HbA1c fora: acrescentar Insulina Regular 4 U antes da refeição do horário mais alto (regular antes do café se a pré-almoço estiver alta; antes do almoço se a pré-jantar; antes do jantar se ao deitar); ajustar 2 em 2 U a cada 3 dias. Retirar a sulfonilureia.' };
+  }
+  if (peso && doseTotal >= 1.5 * peso) return { fase:'insulinoterapia intensiva', txt:esquemaIntensivoInsulina(peso) };
+  return { fase:'basal-bolus', txt:'titular a Regular +2 U a cada 3 dias pela glicemia pré-refeição (alvo 80-130) e acrescentar Regular nos demais horários fora da meta; correção 1800 / dose total diária. Se ≥1,5 U/kg, migrar para insulinoterapia intensiva.' };
+}
+// Esquema convencional clássico (NPH + Regular 2x): dose 0,5 U/kg — ⅔ manhã (⅔ NPH + ⅓ R), ⅓ noite (½ NPH + ½ R)
+function esquemaClassicoInsulina(peso, doseAtual) {
+  const total = peso ? Math.max(Math.round(0.5 * peso), doseAtual || 0) : (doseAtual || 30);
+  const manha = Math.round(total * 2 / 3), noite = total - manha;
+  const nphM = Math.round(manha * 2 / 3), regM = manha - nphM, nphN = Math.round(noite / 2), regN = noite - nphN;
+  return `esquema convencional clássico (~${total} U/dia): antes do café ${manha} U (${nphM} NPH + ${regM} Regular); à noite ${noite} U (${nphN} NPH ao deitar + ${regN} Regular antes do jantar). Retirar sulfonilureia; manter metformina/dapagliflozina.`;
+}
+// Insulinoterapia intensiva (reset): 1 U/kg, 3 doses fixas, ~60% NPH / 40% Regular por dose
+function esquemaIntensivoInsulina(peso) {
+  const total = Math.round(peso), dose = Math.round(total / 3), nphD = Math.round(dose * 0.6), regD = dose - nphD;
+  return `insulinoterapia intensiva (reset, 1 U/kg ≈ ${total} U/dia): 3 aplicações de ${dose} U (café/almoço/jantar), cada uma ${nphD} NPH + ${regD} Regular. Retirar sulfonilureia; manter metformina/dapagliflozina.`;
+}
+
+// === Insulina: insumos, conversão glargina e telerregulação (normas SMS Curitiba) ===
+// Tubete/refil = 300 UI; nº tubetes/mês = teto(dose diária ÷ 10) (tabela de dispensação).
+function tubetesMes(doseDia) { return doseDia > 0 ? Math.ceil(doseDia / 10) : 0; }
+
+// Conversão NPH → Glargina (≥70 anos, projeto Curitiba / Nota Técnica Conjunta 32/2026).
+function conversaoGlargina(s, conduta) {
+  if ((s.age || 0) < 70) return null;
+  const meds = (s.dm2 && s.dm2.meds) || [];
+  const nph = meds.filter(m => m.princ === 'nph').reduce((a, m) => a + (m.dose || 0), 0);
+  const jaGlargina = meds.some(m => m.princ === 'aiap' && (m.dose || 0) > 0);
+  if (jaGlargina) return null; // já está em glargina
+  const peso = s.dm2.peso, teto = peso ? Math.round(0.5 * peso) : null;
+  if (nph > 0) { // transição da NPH em uso
+    let dose, horario, base;
+    if (s.dm2.nphEsquema === '2x') { dose = Math.round(nph * 0.8); horario = 'no horário da maior dose anterior de NPH'; base = `NPH total ${nph} U − 20%`; }
+    else { dose = nph; horario = 'no mesmo horário da NPH'; base = `NPH ${nph} U (1:1)`; }
+    let capou = false; if (teto && dose > teto) { dose = teto; capou = true; }
+    return { modo:'transicao', elegivel:true, nph, dose, horario, base, capou, teto };
+  }
+  if (conduta && conduta.etapa === 'insulina') { // iniciando insulina em ≥70: já começar pela glargina
+    const dose = peso ? Math.round(0.15 * peso) : 10;
+    return { modo:'inicio', elegivel:true, nph:0, dose, horario:'1x/dia em horário fixo', base:'início 0,1-0,2 U/kg', capou:false, teto };
+  }
+  return null;
+}
+
+// Insumos do paciente insulinizado (quantidades mensais).
+function insumosInsulina(s, conduta) {
+  const meds = (s.dm2 && s.dm2.meds) || [];
+  const dose = p => meds.filter(m => m.princ === p).reduce((a, m) => a + (m.dose || 0), 0);
+  const nph = dose('nph'), regular = dose('regular'), glarg = dose('aiap'), rapida = dose('aiar');
+  const conv = conversaoGlargina(s, conduta);
+  if ((nph + regular + glarg + rapida) <= 0 && !(conv && conv.modo === 'inicio')) return null;
+  const INS = [];
+  if (conv) INS.push({ k: conv.modo === 'inicio' ? 'Glargina (início)' : 'Glargina (transição da NPH)', d:conv.dose });
+  else if (nph > 0) INS.push({ k:'NPH', d:nph });
+  if (glarg > 0) INS.push({ k:'Glargina', d:glarg });
+  if (regular > 0) INS.push({ k:'Regular', d:regular });
+  if (rapida > 0) INS.push({ k:'Análoga rápida', d:rapida });
+  const linhas = INS.map(x => `Insulina ${x.k} ${x.d} U/dia — ${tubetesMes(x.d)} refil/tubete de 300 UI por mês + 1 caneta aplicadora`);
+  linhas.push(`Agulhas para caneta: ${30 * INS.length}/mês (troca diária)`);
+  const basalPlus = regular > 0 || rapida > 0 || (nph > 0 && s.dm2.nphEsquema === '2x');
+  const fitas = (basalPlus ? 4 : 1) * 30;
+  linhas.push(`Fitas reagentes ${fitas}/mês + lancetas ${fitas}/mês (${basalPlus ? '4 testes/dia, basal-plus ou mais' : '1 teste/dia, bedtime'}; reduzir ao atingir a meta)`);
+  if (!s.dm2.temGlicosimetro) linhas.push('Glicosímetro: 1 unidade (solicitar por telerregulação)');
+  return { linhas, conv, basalPlus };
+}
+
+// Telerregulações necessárias (texto pronto para copiar).
+function telerregulacoes(s, conduta) {
+  const out = [], conv = conversaoGlargina(s, conduta), ins = insumosInsulina(s, conduta);
+  if (conv) out.push({ fila:'Avaliação Glicosímetro e AMGC', palavra:'CANETA GLARGINA',
+    texto:`CANETA GLARGINA — paciente ${s.age} anos, DM2, ${conv.modo === 'inicio' ? 'com indicação de início de insulinoterapia' : 'em uso de insulina NPH'}, elegível à insulina glargina (≥70 anos, INF 122/2026). Prescritos Insulina Glargina refil + Caneta Aplicadora Glargina + Agulhas Glargina. Solicito inclusão na fila "Avaliação Glicosímetro e AMGC", palavra-chave CANETA GLARGINA.` });
+  if (ins && !s.dm2.temGlicosimetro) out.push({ fila:'Avaliação Fornecimento Glicosímetro',
+    texto:`Solicito glicosímetro para Automonitoramento de Glicemia Capilar (AMGC). Paciente ${s.age || ''} anos, DM2 em insulinoterapia, sem glicosímetro/cadastro. Fila "AVALIAÇÃO FORNECIMENTO GLICOSÍMETRO".` });
+  return out;
+}
+
+const DM2_COMPL_LABEL = { renal:'nefropatia', oftalmica:'retinopatia', neuro:'neuropatia', circ:'doença arterial periférica' };
+const complLabelDM2 = arr => arr.map(k => DM2_COMPL_LABEL[k] || k).join(', ');
+
+// Rastreamento (Seção 1) — secundário
+function rastrearDM2(s) {
+  const d = s.dm2 || {};
+  if (d.confirmado) return null;
+  const temHAS = (s.sbp>=140||s.dbp>=90) || s.medicacoes.length>0;
+  const sobrepeso = d.imc && d.imc >= 25;
+  const indica = (s.age>=35) || (sobrepeso && (temHAS||s.smoker||(s.hdl&&s.hdl<35)||(s.tg&&s.tg>250)));
+  return indica ? { indicar:true, txt:'Rastrear DM2: glicemia de jejum (normal <100). Normal → re-rastreio em 3 anos; pré-DM → anual.' } : null;
+}
+
+// Encaminhamento (Quadro 17)
+function encaminhamentoDM2(s) {
+  const refs = [], compl = complicacoesDM2(s);
+  if (s.egfr && s.egfr < 25) refs.push('endócrino + nefrologista (TFGe <25)');
+  if (compl.includes('oftalmica')) refs.push('oftalmologista');
+  if (compl.includes('renal') && s.drcAlb === 'A3') refs.push('nefrologista (macroalbuminúria)');
+  if (compl.includes('neuro')) refs.push('avaliação de pé diabético/neuropatia');
+  return refs;
+}
+
+// #P item 3 — manejo do DM2 (1ª pessoa, conciso)
+function planoDM2(s, dm2) {
+  if (!dm2 || !dm2.dx) return '';
+  if (dm2.dx.status === 'pre_dm') return 'Pré-diabetes: oriento MEV intensiva e reavalio anualmente.';
+  if (dm2.dx.status !== 'dm2') return '';
+  const c = dm2.conduta, meds = (s.dm2 && s.dm2.meds) || [];
+  const emInsulina = meds.some(m => ['nph','aiap','regular','aiar'].includes(m.princ) && (m.dose || 0) > 0);
+  // Caso insulina (iniciando ou em uso): prescrição concisa + insumos + telerregulação + manter orais
+  if ((c && c.etapa === 'insulina') || emInsulina) {
+    const conv = conversaoGlargina(s, c), peso = s.dm2.peso, ini = peso ? Math.round(0.15 * peso) : 10;
+    let desc, comTitulo = true, mostraOrais = true;
+    if (conv && conv.modo === 'inicio') desc = `Inicio insulina Glargina ${conv.dose} U`;
+    else if (conv && conv.modo === 'transicao') desc = `Transiciono para insulina Glargina ${conv.dose} U (suspendo a NPH)`;
+    else if (!emInsulina) desc = `Inicio insulina NPH ${ini} U ao deitar`;
+    else if (c && c.etapa === 'manter') { desc = 'Mantenho a insulina atual'; comTitulo = false; }
+    else { desc = 'Ajusto a insulina' + (dm2.insulina ? ` — ${dm2.insulina.txt}` : ''); comTitulo = false; mostraOrais = false; }
+    const ORAL = { metforminaXR:'metformina', metformina:'metformina', gliclazida:'gliclazida', glibenclamida:'glibenclamida', dapagliflozina:'dapagliflozina' };
+    const orais = mostraOrais ? [...new Set(meds.map(m => ORAL[m.princ]).filter(Boolean))] : [];
+    // Ao iniciar insulina, garantir a metformina de base (se ainda não usa e sem contraindicação renal).
+    const temMetf = meds.some(m => m.princ === 'metforminaXR' || m.princ === 'metformina');
+    const iniciarMetf = !emInsulina && !temMetf && (s.egfr ? s.egfr >= 30 : true);
+    const teler = (conv || !s.dm2.temGlicosimetro) ? 'Telerregulo solicitando glicosímetro' : '';
+    return [
+      comTitulo ? `${desc}; titulo pela GJ (+1 U se >130, −2 U se <80)` : desc,
+      iniciarMetf ? 'Inicio metformina XR 500 mg (0-0-1), titulando até 2000 mg' : '',
+      'Prescrevo caneta, refil, agulhas, fitas reagentes, lanceta e lancetador',
+      teler,
+      orais.length ? `Mantenho ${orais.join(', ')}` : ''
+    ].filter(Boolean).join('. ') + '.';
+  }
+  // Caso oral (MEV, metformina, sulfonilureia, dapagliflozina)
+  const parts = [];
+  if (c && c.planoTxt) parts.push(c.planoTxt);
+  if (dm2.refs && dm2.refs.length) parts.push('Encaminho ' + dm2.refs[0]);
+  parts.push('Alvo de HbA1c ' + dm2.meta.alvoTxt);
+  return parts.join('. ') + '. Solicito HbA1c, função renal e RAC.';
+}
+
+function explicaDM2(s, dm2) {
+  const it = [];
+  it.push(`<div class="explica-titulo">Diagnóstico</div><ul><li>${dm2.dx.status.toUpperCase()}. ${(dm2.dx.razoes||[]).join('; ')}</li></ul>`);
+  if (dm2.dx.status === 'dm2') {
+    it.push(`<div class="explica-titulo" style="margin-top:8px">Meta de HbA1c</div><ul><li>${dm2.meta.alvoTxt} <span class="ref">Quadro 6, ${(s.age||0)>=60 ? 'idoso '+s.dm2.idosoEstrato : 'adulto'}</span></li></ul>`);
+    if (dm2.cv) it.push(`<div class="explica-titulo" style="margin-top:8px">Risco CV</div><ul><li>${CAT_LABELS[dm2.cv.cat]}: ${dm2.cv.motivo}. <span class="ref">apoia HAS/dislipidemia; não muda o tratamento do DM2</span></li></ul>`);
+  }
+  return it.join('');
+}
+
+function renderCardDM2(s, b) {
+  const card = document.getElementById('card-dm2');
+  if (!card) return;
+  const temDx = b.dx && b.dx.status && b.dx.status !== 'pendente';
+  card.style.display = 'block';
+  if (!temDx) {
+    const rastreio = b.rastreio && b.rastreio.indicar;
+    document.getElementById('dm2-status-label').innerHTML = rastreio ? 'Rastreamento <em>indicado</em>' : 'Aguardando <em>dados</em>';
+    document.getElementById('dm2-risco-badge').innerHTML = '';
+    renderSpectrum('dm2', null);
+    document.getElementById('dm2-justif').innerHTML = rastreio ? `<li>${b.rastreio.txt}</li>` : '';
+    document.getElementById('dm2-meta').innerHTML = '';
+    document.getElementById('dm2-acao').innerHTML = '';
+    document.getElementById('dm2-explica').innerHTML = '';
+    return;
+  }
+  const statusTxt = { dm2:'DM2 confirmado', pre_dm:'Pré-diabetes', excluido:'DM2 excluído' };
+  document.getElementById('dm2-status-label').innerHTML = (statusTxt[b.dx.status] || 'Diabetes').replace(/(DM2|diabetes)/i, '<em>$1</em>');
+  document.getElementById('dm2-risco-badge').innerHTML = (b.dx.status === 'dm2' && b.cv) ? `<span class="cat-badge ${CAT_CLASSES[b.cv.cat]}">${CAT_LABELS[b.cv.cat]} CV</span>` : '';
+  renderSpectrum('dm2', (b.dx.status === 'dm2' && b.cv) ? b.cv.cat : null);
+  const ul = document.getElementById('dm2-justif'); ul.innerHTML = '';
+  (b.dx.razoes || []).forEach(r => { const li = document.createElement('li'); li.textContent = r; ul.appendChild(li); });
+  const metaEl = document.getElementById('dm2-meta');
+  if (b.dx.status === 'dm2') {
+    const a1cAtual = s.dm2.hba1c ? `${String(s.dm2.hba1c).replace('.', ',')}%` : '—';
+    if (b.meta.alvo != null) {
+      metaEl.innerHTML = `<div class="hba1c-target"><span class="hba1c-target-label">Meta HbA1c</span><span class="hba1c-target-value">&lt;${String(b.meta.alvo).replace('.', ',')}</span><span class="ldl-target-unit">%</span></div>`
+        + `<div class="hba1c-gap">atual ${a1cAtual} · jejum-alvo ${b.meta.jejum} mg/dL</div>`;
+    } else {
+      metaEl.innerHTML = `<div class="hba1c-gap">Meta: ${b.meta.alvoTxt}. Jejum-alvo ${b.meta.jejum}. Atual ${a1cAtual}.</div>`;
+    }
+  } else metaEl.innerHTML = '';
+
+  const acao = document.getElementById('dm2-acao');
+  if (b.dx.status === 'dm2' && b.conduta) {
+    let html = `<div class="action-card"><div class="action-title">${b.conduta.rotulo || b.conduta.etapa}</div><div class="action-med">${capMeds(b.conduta.acao)}</div>${b.conduta.nota ? `<div class="action-note">${b.conduta.nota}</div>` : ''}</div>`;
+    if (b.conduta.etapa === 'insulina' && b.insulina) html += `<div class="insulina-box"><div class="insulina-fase">insulina · ${b.insulina.fase}</div>${b.insulina.txt.charAt(0).toUpperCase() + b.insulina.txt.slice(1)}</div>`;
+    const conv = conversaoGlargina(s, b.conduta);
+    if (conv) html += `<div class="insulina-box"><div class="insulina-fase">≥70 anos · ${conv.modo === 'inicio' ? 'iniciar pela glargina' : 'transição p/ glargina'}</div>Glargina <strong>${conv.dose} U</strong> ${conv.horario}${conv.capou ? ' (limitado a 0,5 U/kg)' : ''}. Ver bloco "Insulina e insumos" e telerregular.</div>`;
+    if (b.refs && b.refs.length) html += `<div class="warn-box">Encaminhar: ${b.refs.join('; ')}.</div>`;
+    acao.innerHTML = html;
+  } else if (b.dx.status === 'pre_dm') {
+    acao.innerHTML = `<div class="action-card"><div class="action-title">pré-diabetes</div><div class="action-med">MEV intensiva; reavaliar anualmente.</div></div>`;
+  } else { acao.innerHTML = ''; }
+  document.getElementById('dm2-explica').innerHTML = explicaDM2(s, b);
+}
+
+
+// ============================================================
+// RENDERIZAÇÃO
+// ============================================================
+const CAT_LABELS = { baixo:'Baixo risco', limitrofe:'Limítrofe', intermediario:'Intermediário', alto:'Alto risco', muito_alto:'Muito alto', extremo:'Extremo', indef:'Não estratificado', pendente:'Aguardando' };
+const CAT_CLASSES = { baixo:'cat-baixo', limitrofe:'cat-limitrofe', intermediario:'cat-intermediario', alto:'cat-alto', muito_alto:'cat-muito_alto', extremo:'cat-extremo', indef:'cat-indef', pendente:'cat-indef' };
+
+// Espectro de risco: posição (%) do marcador por categoria
+const SPECTRUM_POS = { baixo:8, limitrofe:27, intermediario:46, alto:68, muito_alto:85, extremo:96 };
+function renderSpectrum(prefix, cat) {
+  const sp = document.getElementById(prefix + '-spectrum');
+  const mk = document.getElementById(prefix + '-marker');
+  if (!sp || !mk) return;
+  const pos = SPECTRUM_POS[cat];
+  if (pos == null) { sp.style.display = 'none'; return; }
+  sp.style.display = 'block';
+  mk.style.left = pos + '%';
+}
+
+// Contador animado do PREVENT (perceived performance / delight)
+function countUp(el, to) {
+  if (!el) return;
+  const from = parseFloat(el.dataset.v || '0');
+  el.dataset.v = to;
+  if (Math.abs(to - from) < 0.05 || !window.requestAnimationFrame) { el.textContent = to.toFixed(1).replace('.', ','); return; }
+  const dur = 480, t0 = performance.now();
+  (function step(t) {
+    const k = Math.min(1, (t - t0) / dur);
+    const e = 1 - Math.pow(1 - k, 3);
+    el.textContent = (from + (to - from) * e).toFixed(1).replace('.', ',');
+    if (k < 1) requestAnimationFrame(step);
+  })(performance.now());
+}
+
+// ============================================================
+// AUTO-DERIVAÇÃO: fonte única de verdade
+// Estratificadores que se repetem em vários pontos são espelhados a partir
+// de um único campo de origem (read-only, marcados com o selo "auto").
+// ============================================================
+let _autoTicked = { fragil:false };
+
+// Espelha um checkbox derivado (disabled) a partir de uma origem.
+function setEspelho(selector, on) {
+  const cb = document.querySelector(selector);
+  if (!cb) return;
+  cb.checked = !!on;
+  if (!cb.title) cb.title = 'Preenchido automaticamente a partir de outra seção';
+  const item = cb.closest('.check-item');
+  if (item) item.classList.toggle('auto-ticked', !!on);
+}
+
+function derivarAuto() {
+  const idade  = +document.getElementById('age').value || 0;
+  const tc     = +document.getElementById('tc').value || 0;
+  const hdlv   = +document.getElementById('hdl').value || 0;
+  const tg     = +document.getElementById('tg').value || 0;
+
+  // LDL por Friedewald (LDL = CT - HDL - TG/5) quando há TG <400 mg/dL.
+  // Sem TG (ou TG ≥400), o campo fica para digitação manual. O PREVENT não usa LDL.
+  const ldlEl = document.getElementById('ldl');
+  const ldlHint = document.getElementById('ldl-hint');
+  if (tg > 0 && tg < 400 && tc > 0 && hdlv > 0) {
+    const calc = Math.round(tc - hdlv - tg / 5);
+    ldlEl.value = calc > 0 ? calc : '';
+    ldlEl.disabled = true;
+    if (ldlHint) ldlHint.textContent = '(calculado · Friedewald)';
+  } else {
+    if (ldlEl.disabled) ldlEl.disabled = false;
+    if (ldlHint) ldlHint.textContent = (tg >= 400) ? '(TG ≥400: informe direto)' : '(mg/dL)';
+  }
+  const ldl    = +ldlEl.value || 0;
+  const sbp    = +document.getElementById('sbp').value || 0;
+  const dbp    = +document.getElementById('dbp').value || 0;
+  const smoker = document.querySelector('input[name="smoker"]:checked')?.value === '1';
+  const emTratoHtn = document.querySelectorAll('.med-cb:checked').length > 0;
+  // DM2 detectada sozinha (mesma regra de temDiabetes), lida direto do DOM
+  const dmKnown = !!(document.getElementById('dm2-conhecido') || {}).checked;
+  const dmMeds  = document.querySelectorAll('.dm2-med-cb:checked').length > 0;
+  const a1cDM   = +document.getElementById('dm2-hba1c').value || 0;
+  const gjDM    = +document.getElementById('dm2-glic-jejum').value || 0;
+  const distorceDM = !!(document.getElementById('dm2-distorce') || {}).checked;
+  const dm     = dmKnown || dmMeds || gjDM >= 126 || (!distorceDM && a1cDM >= 6.5);
+  const egfr   = +document.getElementById('egfr').value || 0;
+
+  // HAS: PA em faixa de hipertensão (≥140/90) ou já em tratamento anti-HTN
+  const temHAS = sbp >= 140 || dbp >= 90 || emTratoHtn;
+  // DRC com TFGe 15-59 (G3-G4), classificada pela TFGe
+  const drcCond = egfr >= 15 && egfr < 60;
+
+  // Origens canônicas
+  const hfDcv     = !!document.querySelector('.agrav[data-key="hf-dcv"]')?.checked;
+  const sindMet   = !!document.querySelector('.agrav[data-key="sindrome-met"]')?.checked;
+  const aaa       = !!document.querySelector('.alto-direto[data-key="aaa"]')?.checked;
+  const placaCar  = !!document.querySelector('.alto-direto[data-key="placa-carot"]')?.checked;
+  const angiotc   = !!document.querySelector('.alto-direto[data-key="angiotc"]')?.checked;
+
+  // Lipídios → critério direto e EMAR
+  setEspelho('.alto-direto[data-key="ldl190"]', ldl >= 190);
+  setEspelho('.emar[data-key="hipercol-grave"]', tc > 310 || ldl > 190);
+
+  // Submódulo DM · EAR herdados
+  setEspelho('.ear[data-key="has"]', temHAS);
+  setEspelho('.ear[data-key="tabag"]', smoker);
+  setEspelho('.ear[data-key="hf-dac"]', hfDcv);
+  setEspelho('.ear[data-key="sm"]', sindMet);
+  setEspelho('.ear[data-key="aaa"]', aaa);
+  setEspelho('.ear[data-key="placa-cart"]', placaCar);
+  setEspelho('.ear[data-key="angio-tc"]', angiotc);
+
+  // Tabela 4.2 · cond-AR herdados
+  setEspelho('.cond-ar[data-key="idade65"]', idade >= 65);
+  setEspelho('.cond-ar[data-key="dm-cond"]', dm);
+  setEspelho('.cond-ar[data-key="has-cond"]', temHAS);
+  setEspelho('.cond-ar[data-key="drc-cond"]', drcCond);
+  setEspelho('.cond-ar[data-key="tabag-cond"]', smoker);
+
+  // Idoso frágil ≥80 (sugestão override-ável, não espelho rígido)
+  const cbFragil = document.getElementById('esp-fragil');
+  const labelFragil = cbFragil ? cbFragil.closest('.check-item') : null;
+  if (idade >= 80) {
+    if (!cbFragil.checked) { cbFragil.checked = true; _autoTicked.fragil = true; }
+    if (labelFragil) labelFragil.classList.add('auto-ticked');
+  } else if (_autoTicked.fragil) {
+    cbFragil.checked = false; _autoTicked.fragil = false;
+    if (labelFragil) labelFragil.classList.remove('auto-ticked');
+  }
+}
+
+function onIdadeChange() { toggleDM(); /* atualiza visibilidade do estrato do idoso */ }
+
+// Respeitar desmarcação manual do idoso frágil
+document.addEventListener('change', (e) => {
+  if (e.target.id === 'esp-fragil' && !e.target.checked) {
+    _autoTicked.fragil = false;
+    const item = e.target.closest('.check-item');
+    if (item) item.classList.remove('auto-ticked');
+  }
+});
+
+// ============================================================
+// SANITY CHECKS (avisos de inputs incoerentes)
+// ============================================================
+// Pilares da IC-FEr (benefício de mortalidade) que o paciente ainda NÃO usa, tirados do que a
+// ferramenta já emprega para HAS/DM2. Não é manejo completo da IC — é um lembrete "colateral".
+function pilaresICFaltantes(s) {
+  if (!s.icfer) return [];
+  const meds = s.medicacoes || [];
+  const hasCls = c => meds.some(m => m.classe === c);
+  const hasP = p => meds.some(m => m.princ === p);
+  const eg = s.egfr, f = [];
+  if (!hasCls('IECA') && !hasCls('BRA')) f.push('IECA/BRA (ex.: losartana)');
+  if (!(hasP('carvedilol') || hasP('metoprolol')))
+    f.push('betabloqueador de IC — carvedilol ou metoprolol succinato' + ((hasP('atenolol') || hasP('propranolol')) ? ' (trocar o BB atual)' : ''));
+  if (!hasP('espiro') && (!eg || eg >= 30)) f.push('espironolactona (vigiar K e creatinina)');
+  const temDapa = (((s.dm2 || {}).meds) || []).some(m => m.princ === 'dapagliflozina');
+  if (!temDapa && (!eg || eg >= 25)) f.push('dapagliflozina (iSGLT2)');
+  return f;
+}
+
+function validarInputs(s) {
+  const warnings = [];
+  
+  // PAS < PAD: erro de digitação certo
+  if (s.sbp && s.dbp && s.sbp <= s.dbp) {
+    warnings.push({ tipo:'error', msg:`Pressão sistólica (${s.sbp}) menor ou igual à diastólica (${s.dbp}). Verifique a digitação.` });
+  }
+  
+  // HDL > CT: impossível
+  if (s.totalChol && s.hdl && s.hdl >= s.totalChol) {
+    warnings.push({ tipo:'error', msg:`HDL (${s.hdl}) maior ou igual ao colesterol total (${s.totalChol}). Verifique a digitação.` });
+  }
+
+  // LDL > CT: impossível
+  if (s.totalChol && s.ldl && s.ldl > s.totalChol) {
+    warnings.push({ tipo:'error', msg:`LDL-c (${s.ldl}) maior que o colesterol total (${s.totalChol}). Verifique a digitação.` });
+  }
+  
+  // HDL muito baixo ou muito alto (sanidade)
+  if (s.hdl && (s.hdl < 15 || s.hdl > 110)) {
+    warnings.push({ tipo:'warn', msg:`HDL = ${s.hdl} mg/dL está fora da faixa habitual (15 a 110). Confirme o valor.` });
+  }
+  
+  // CT muito baixo ou muito alto
+  if (s.totalChol && (s.totalChol < 70 || s.totalChol > 500)) {
+    warnings.push({ tipo:'warn', msg:`Colesterol total = ${s.totalChol} mg/dL fora da faixa habitual. Confirme o valor.` });
+  }
+  
+  // Em estatina + LDL ≥190 marcado
+  if (s.emUsoEstatina && s.altoDireto.some(c => c.dataset.key === 'ldl190')) {
+    warnings.push({ tipo:'warn', msg:'Paciente em uso de estatina com LDL ≥190 marcado. Considerar hipercolesterolemia familiar refratária, má aderência ou dose insuficiente.' });
+  }
+  
+  // DRC é derivada automaticamente da TFGe/RAC (KDIGO): lembrar a cronicidade para não rotular lesão renal aguda.
+  if (s.drc) {
+    warnings.push({ tipo:'info', msg:`DRC ${s.drcEstagio ? s.drcEstagio + ' ' : ''}${s.drcAlb} classificada pela TFGe/RAC. Confirme a cronicidade (≥3 meses) e descarte lesão renal aguda antes de firmar o diagnóstico.` });
+  }
+  
+  // PREVENT fora-faixa silencioso (idade <30 ou >79)
+  if (s.age && (s.age < 30 || s.age > 79) && !s.dm && s.eventosMaiores.length === 0 && s.altoDireto.length === 0) {
+    warnings.push({ tipo:'info', msg:`PREVENT-ASCVD validado para 30 a 79 anos. Idade ${s.age}: o painel mostra estratificação por critérios clínicos diretos, não por escore.` });
+  }
+
+  // Interações / segurança farmacológica
+  const temIECA = s.medicacoes.some(m => m.classe === 'IECA');
+  const temBRA = s.medicacoes.some(m => m.classe === 'BRA');
+  if (temIECA && temBRA) {
+    warnings.push({ tipo:'warn', msg:'IECA + BRA juntos: bloqueio duplo do SRAA não recomendado (hipercalemia, hipotensão, piora renal). Manter apenas uma das classes.' });
+  }
+  const temAnlod = s.medicacoes.some(m => m.princ === 'anlod');
+  if (temAnlod && s.estatina.agente === 'sinva' && (s.estatina.dose || 0) > 20) {
+    warnings.push({ tipo:'warn', msg:'Sinvastatina + anlodipino: limitar sinvastatina a 20 mg/dia (inibição do CYP3A4, risco de miopatia). Se precisar de mais potência, preferir atorvastatina.' });
+  }
+  const temEspiro = s.medicacoes.some(m => m.princ === 'espiro');
+  const drcAvancada = ['G3b','G4','G5'].includes(s.drcEstagio) || s.renalCat === 'muito_alto';
+  if (temEspiro && (temIECA || temBRA) && (drcAvancada || (s.age && s.age >= 75))) {
+    warnings.push({ tipo:'warn', msg:'Espironolactona + IECA/BRA em DRC avançada ou idoso: risco alto de hipercalemia. Iniciar 12,5 mg e dosar K e creatinina em 1 e 4 semanas.' });
+  }
+  if (s.medicacoes.some(m => m.princ === 'propranolol')) {
+    warnings.push({ tipo:'warn', msg:'Propranolol é betabloqueador não seletivo: evitar em asma/DPOC e bradiarritmias; preferir atenolol ou metoprolol (β1-seletivos).' });
+  }
+  const temDiur = s.medicacoes.some(m => m.classe === 'DIU' || m.classe === 'DIU-alça');
+  if ((temIECA || temBRA) && temDiur) {
+    warnings.push({ tipo:'info', msg:'IECA/BRA + diurético: orientar evitar AINE (tríade nefrotóxica, risco de lesão renal aguda).' });
+  }
+
+  // DM2: ajuste renal e contraindicações (Quadro 11 / Apêndice A)
+  const md = (s.dm2 && s.dm2.meds) || [];
+  const temDM2 = p => md.some(m => m.princ === p);
+  const eg = s.egfr;
+  if (eg) {
+    const temMetformina = temDM2('metforminaXR') || temDM2('metformina');
+    if (temMetformina && eg < 30) warnings.push({ tipo:'warn', msg:'Metformina com TFGe <30: suspender (risco de acidose láctica).' });
+    else if (temMetformina && eg <= 45) warnings.push({ tipo:'info', msg:'Metformina com TFGe 30-45: não ultrapassar 1 g/dia.' });
+    if (temDM2('dapagliflozina') && eg < 25) warnings.push({ tipo:'warn', msg:'Dapagliflozina com TFGe <25: não iniciar.' });
+    if (temDM2('glibenclamida') && eg < 30) warnings.push({ tipo:'warn', msg:'Glibenclamida com TFGe <30: contraindicada (preferir gliclazida MR ou insulina).' });
+    if (temDM2('gliclazida') && eg < 30) warnings.push({ tipo:'info', msg:'Gliclazida MR com TFGe <30: cautela e dose reduzida.' });
+  }
+  if (temDM2('glibenclamida') && (s.age||0) >= 60) warnings.push({ tipo:'warn', msg:'Glibenclamida em idoso (≥60a): não recomendada (hipoglicemia); preferir gliclazida MR.' });
+
+  // IC-FEr: lembrete dos pilares (benefício de mortalidade) que o paciente ainda não usa.
+  const pilaresIC = pilaresICFaltantes(s);
+  if (pilaresIC.length) warnings.push({ tipo:'info', msg:`IC com FE reduzida: a ferramenta não cobre o manejo completo da IC, mas há pilares que o paciente ainda não usa — ${pilaresIC.join('; ')}. Iniciar/titular conforme PA, FC, K e função renal.` });
+
+  return warnings;
+}
+
+// Avisos que dependem da CONDUTA recomendada (não só dos dados inseridos).
+// Ex.: a ferramenta sugere adicionar anlodipino e ao mesmo tempo usa sinvastatina.
+function avisosConduta(s, acaoHAS, dlpResult) {
+  const w = [];
+  const recomendaAnlod = acaoHAS && /anlodipino/i.test(acaoHAS.acao || '');
+  const jaTemAnlod = s.medicacoes.some(m => m.princ === 'anlod');
+  const sinvaEmUsoAlta = s.emUsoEstatina && s.estatina.agente === 'sinva' && (s.estatina.dose || 0) > 20;
+  const usaSinvaPonte = dlpResult && !s.emUsoEstatina && ['intermediario','alto','muito_alto','extremo'].includes(dlpResult.cat);
+  if (recomendaAnlod && !jaTemAnlod && (sinvaEmUsoAlta || usaSinvaPonte)) {
+    w.push({ tipo:'warn', msg:'A conduta sugere adicionar anlodipino e a estatina em jogo é sinvastatina: ao iniciar o anlodipino, limitar sinvastatina a 20 mg/dia (CYP3A4). Preferir atorvastatina se precisar de mais potência.' });
+  }
+  return w;
+}
+
+function renderSanityChecks(s, extra) {
+  const panel = document.getElementById('sanity-panel');
+  const warnings = validarInputs(s).concat(extra || []);
+  if (warnings.length === 0) {
+    panel.style.display = 'none';
+    return;
+  }
+  const temErro = warnings.some(w => w.tipo === 'error');
+  panel.className = 'sanity-panel' + (temErro ? ' error' : '');
+  const titulo = temErro ? 'Atenção: dados incoerentes' : 'Verifique';
+  panel.innerHTML = `<div class="sanity-title">${titulo}</div><ul>${warnings.map(w => `<li>${w.msg}</li>`).join('')}</ul>`;
+  panel.style.display = 'block';
+}
+
+// ============================================================
+// EXPLICAÇÃO DETALHADA ("Por quê?")
+// ============================================================
+function toggleExplica(card) {
+  const box = document.getElementById(card + '-explica');
+  box.style.display = box.style.display === 'none' ? 'block' : 'none';
+}
+
+function explicaHAS(s, pa, riscoHAS) {
+  if (!pa) return 'Aguardando dados.';
+  const itens = [];
+  
+  itens.push(`<div class="explica-titulo">Classificação da PA</div>`);
+  itens.push(`<ul><li>PA ${s.sbp}/${s.dbp} mmHg → <strong>${pa.label}</strong>. <span class="ref">Tabela 3.1, SBC HAS 2025</span></li></ul>`);
+  
+  itens.push(`<div class="explica-titulo" style="margin-top:10px">Estratificação de risco CV</div>`);
+  const motivosRisco = [];
+  if (riscoHAS.via === 'direto') {
+    motivosRisco.push(`<li><strong>Alto risco direto</strong> pela Etapa 1 da Figura 4.3:`);
+    if (riscoHAS.motivos && riscoHAS.motivos.length) {
+      motivosRisco.push(`<ul>${riscoHAS.motivos.map(m => `<li>${m}</li>`).join('')}</ul>`);
+    }
+    motivosRisco.push(`</li>`);
+  } else if (riscoHAS.via === 'prevent') {
+    motivosRisco.push(`<li>Sem critério direto de alto risco. Estratificação pelo PREVENT-ASCVD 10 anos.</li>`);
+    if (riscoHAS.motivos && riscoHAS.motivos.length) {
+      motivosRisco.push(`<ul>${riscoHAS.motivos.map(m => `<li>${m}</li>`).join('')}</ul>`);
+    }
+    motivosRisco.push(`<li><span class="ref">Etapa 2 da Figura 4.3, SBC HAS 2025</span></li>`);
+  } else {
+    motivosRisco.push(`<li>Sem critério direto. PREVENT não calculável (dados insuficientes ou idade fora de 30-79).</li>`);
+  }
+  itens.push(`<ul>${motivosRisco.join('')}</ul>`);
+  
+  itens.push(`<div class="explica-titulo" style="margin-top:10px">Meta pressórica</div>`);
+  let metaJust = '';
+  if (s.fragil || (s.age && s.age >= 80)) metaJust = `PAS <140 mmHg, ao menor valor tolerado. Idoso ≥80 anos ou frágil reduz a tolerância à hipotensão. <span class="ref">SBC HAS 2025</span>`;
+  else metaJust = `PA <130/80 mmHg como meta padrão para todos os adultos com diagnóstico de HAS. <span class="ref">Figura 7.1, SBC HAS 2025</span>`;
+  itens.push(`<ul><li>${metaJust}</li></ul>`);
+  
+  return itens.join('');
+}
+
+function explicaDLP(s, dlpResult) {
+  if (!dlpResult || dlpResult.cat === 'pendente') return 'Aguardando dados suficientes para estratificar.';
+  const itens = [];
+  
+  itens.push(`<div class="explica-titulo">Categoria de risco: ${dlpResult.cat.toUpperCase()}</div>`);
+  if (dlpResult.razoes && dlpResult.razoes.length) {
+    itens.push(`<ul>${dlpResult.razoes.map(r => `<li>${r}</li>`).join('')}</ul>`);
+  }
+  
+  // Referência à tabela conforme a via
+  let ref = '';
+  if (dlpResult.cat === 'extremo') ref = 'Tabela 4.2 (Risco Extremo), SBC Dislipidemia 2025';
+  else if (dlpResult.cat === 'muito_alto') ref = 'Tabelas 4.5 a 4.8 conforme DM, evento prévio ou DCVA significativa';
+  else if (dlpResult.cat === 'alto') ref = 'Tabelas 4.5 (DM) e 4.6 (critérios clínicos), SBC Dislipidemia 2025';
+  else if (dlpResult.cat === 'intermediario') ref = 'PREVENT 5 a <20% ou agravantes da Tabela 4.3 reclassificando para cima';
+  else if (dlpResult.cat === 'baixo') ref = 'PREVENT <5% sem agravantes, SBC Dislipidemia 2025';
+  if (ref) itens.push(`<div style="margin-top:8px"><span class="ref">${ref}</span></div>`);
+  
+  itens.push(`<div class="explica-titulo" style="margin-top:10px">Meta lipídica</div>`);
+  const m = METAS_DLP[dlpResult.cat];
+  if (m) itens.push(`<ul><li>LDL-c <strong>${metaTxt(m.ldl, true)}</strong>, não-HDL <strong>${metaTxt(m.nhdl, true)}</strong>, redução ${m.red} em relação ao basal.</li></ul>`);
+  
+  return itens.join('');
+}
+
+function renderExplica(s, pa, riscoHAS, dlpResult) {
+  document.getElementById('has-explica').innerHTML = explicaHAS(s, pa, riscoHAS);
+  document.getElementById('dlp-explica').innerHTML = explicaDLP(s, dlpResult);
+}
+
+// Capitaliza nomes de medicação para exibição nos cards
+function capMeds(s) {
+  if (!s) return s;
+  const nomes = [...Object.values(CATALOGO), ...Object.values(CATALOGO_DM2)].map(m => (m.nome || '').split(' ')[0]).filter(Boolean);
+  const set = [...new Set([...nomes, 'atorvastatina', 'sinvastatina', 'insulina'].map(x => x.toLowerCase()))];
+  s = s.replace(new RegExp('\\b(' + set.join('|') + ')', 'gi'), m => m.charAt(0).toUpperCase() + m.slice(1));
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+// Barra-resumo fixa (bater o olho nas três diretrizes enquanto preenche)
+function renderSummary(s, pa, riscoHAS, dlpResult, dm2) {
+  const bar = document.getElementById('summary-bar');
+  if (!bar) return;
+  const set = (id, tag, head, sub) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const html = `<span class="sc-tag">${tag}</span>${head ? `<span class="sc-head">${head}</span>` : ''}${sub ? `<span class="sc-sub">${sub}</span>` : ''}`;
+    if (el.dataset.h !== undefined && el.dataset.h !== html) { el.classList.remove('sc-pulse'); void el.offsetWidth; el.classList.add('sc-pulse'); }
+    el.dataset.h = html;
+    el.innerHTML = html;
+  };
+  let any = false;
+  if (pa) { any = true; set('summary-has', 'HAS', pa.label.replace(/^HAS\s+/i, ''), CAT_LABELS[riscoHAS.cat].toLowerCase()); }
+  else set('summary-has', 'HAS', '', 'aguardando');
+  if (dlpResult.cat !== 'pendente') { any = true; set('summary-dlp', 'DSLP', CAT_LABELS[dlpResult.cat], `LDL ${metaTxt(METAS_DLP[dlpResult.cat].ldl, false)}`); }
+  else set('summary-dlp', 'DSLP', '', 'aguardando');
+  const st = dm2.dx && dm2.dx.status;
+  if (st === 'dm2') { any = true; const a1c = s.dm2.hba1c ? `${String(s.dm2.hba1c).replace('.', ',')}%` : '—'; set('summary-dm2', 'DM2', `HbA1c ${a1c}`, `→ ${dm2.meta.alvoTxt}`); }
+  else if (st === 'pre_dm') { any = true; set('summary-dm2', 'DM2', 'pré-diabetes', 'MEV'); }
+  else set('summary-dm2', 'DM2', '', st === 'excluido' ? 'excluído' : 'aguardando');
+  bar.style.display = any ? 'block' : 'none';
+}
+
+// Renderiza os blocos de insulina/insumos e telerregulação (copiáveis)
+function renderInsumosTeler(s, conduta) {
+  const ins = insumosInsulina(s, conduta), conv = conversaoGlargina(s, conduta), telers = telerregulacoes(s, conduta);
+  const blocoIns = document.getElementById('block-insumos'), txtIns = document.getElementById('output-insumos');
+  if (blocoIns && txtIns) {
+    if (ins) {
+      const linhas = [];
+      if (conv && conv.modo === 'inicio') {
+        linhas.push(`Início de insulinoterapia (≥70 anos, projeto Curitiba): inicio Insulina Glargina ${conv.dose} U ${conv.horario} (${conv.base}). Titular pela glicemia de jejum (+1 U se >130, −2 U se <80); reavalio em 1 semana com glicemias capilares. Encaminho ao farmacêutico.`);
+        linhas.push('');
+      } else if (conv) {
+        linhas.push(`Transição NPH→Glargina (≥70 anos): suspendo a NPH e inicio Insulina Glargina ${conv.dose} U ${conv.horario} (${conv.base}${conv.capou ? `; limitado a 0,5 U/kg = ${conv.teto} U — checar adesão/técnica` : ''}). Manter a NPH até a glargina ser disponibilizada; manter a insulina prandial. Encaminho ao farmacêutico e reavalio em 1 semana com glicemias capilares.`);
+        linhas.push('');
+      }
+      linhas.push('Prescrição mensal de insumos:');
+      ins.linhas.forEach(l => linhas.push('• ' + l));
+      txtIns.value = linhas.join('\n');
+      blocoIns.style.display = 'block';
+    } else { blocoIns.style.display = 'none'; txtIns.value = ''; }
+  }
+  const blocoTel = document.getElementById('block-teler'), txtTel = document.getElementById('output-teler');
+  if (blocoTel && txtTel) {
+    if (telers.length) { txtTel.value = telers.map(t => t.texto).join('\n\n'); blocoTel.style.display = 'block'; }
+    else { blocoTel.style.display = 'none'; txtTel.value = ''; }
+  }
+}
+
+function recompute() {
+  derivarAuto();
+  const s = readState();
+  const pa = classificarPA(s.sbp, s.dbp);
+  const prevent = calcularPrevent(s);
+  const riscoHAS = estratificarRiscoHAS(s, prevent);
+  const decHAS = decidirHAS(s, pa, riscoHAS);
+  const acaoHAS = proximaAcaoHAS(s, pa, riscoHAS, decHAS);
+  const dlpResult = estratificarDLP(s, prevent);
+  
+  // === Card HAS ===
+  if (pa) {
+    document.getElementById('has-pa-label').innerHTML = pa.label.replace(/(\bestágio\b)/i, '<em>$1</em>');
+    document.getElementById('has-pa-value').textContent = `PA ${s.sbp}/${s.dbp} mmHg`;
+  } else {
+    document.getElementById('has-pa-label').innerHTML = 'Aguardando <em>dados</em>';
+    document.getElementById('has-pa-value').textContent = '';
+  }
+  document.getElementById('has-risco-badge').innerHTML = pa ? `<span class="cat-badge ${CAT_CLASSES[riscoHAS.cat]}">${CAT_LABELS[riscoHAS.cat]}</span>` : '';
+  renderSpectrum('has', pa ? riscoHAS.cat : null);
+
+  const pd = document.getElementById('has-prevent-display');
+  if (prevent.ok) {
+    if (!document.getElementById('has-prevent-num')) pd.innerHTML = 'PREVENT 10 anos: <strong id="has-prevent-num">0,0</strong>%';
+    countUp(document.getElementById('has-prevent-num'), prevent.value);
+  } else if (riscoHAS.cat === 'alto' && riscoHAS.via === 'direto') {
+    pd.innerHTML = '<strong>Alto risco direto</strong> (Figura 4.3)';
+  } else {
+    pd.innerHTML = 'PREVENT 10 anos: <strong>aguardando</strong>';
+  }
+  
+  const ulHAS = document.getElementById('has-justif');
+  ulHAS.innerHTML = '';
+  (riscoHAS.motivos || []).forEach(m => { const li = document.createElement('li'); li.textContent = m; ulHAS.appendChild(li); });
+  if ((!riscoHAS.motivos || riscoHAS.motivos.length === 0) && riscoHAS.via === 'fora-faixa') {
+    const li = document.createElement('li');
+    li.textContent = (s.age && s.age >= 80) ? 'Idade ≥80 · Quadro 4.6' : 'Dados insuficientes para PREVENT';
+    li.style.color = 'var(--ink-faint)';
+    ulHAS.appendChild(li);
+  }
+  
+  document.getElementById('has-meta').textContent = pa ? metaPAHAS(s) : '';
+  
+  if (decHAS) document.getElementById('has-decisao').innerHTML = `<strong>${decHAS.titulo}.</strong> ${decHAS.corpo}`;
+  
+  const acHASDiv = document.getElementById('has-acao');
+  if (acaoHAS) {
+    acHASDiv.innerHTML = `<div class="action-card"><div class="action-title">${acaoHAS.titulo}</div><div class="action-med">${capMeds(acaoHAS.acao)}</div>${acaoHAS.nota ? `<div class="action-note">${acaoHAS.nota}</div>` : ''}</div>`;
+  } else {
+    acHASDiv.innerHTML = '';
+  }
+  
+  // === Card Dislipidemia ===
+  document.getElementById('dlp-cat-label').innerHTML = (dlpResult.cat === 'pendente') ? 'Aguardando <em>dados</em>' : CAT_LABELS[dlpResult.cat];
+  document.getElementById('dlp-risco-badge').innerHTML = (dlpResult.cat !== 'pendente') ? `<span class="cat-badge ${CAT_CLASSES[dlpResult.cat]}">${CAT_LABELS[dlpResult.cat]}</span>` : '';
+  renderSpectrum('dlp', dlpResult.cat === 'pendente' ? null : dlpResult.cat);
+  
+  const ulDLP = document.getElementById('dlp-justif');
+  ulDLP.innerHTML = '';
+  if (dlpResult.razoes.length === 0) {
+    const li = document.createElement('li');
+    li.textContent = 'Preencha os dados nas seções ao lado.';
+    li.style.color = 'var(--ink-faint)';
+    ulDLP.appendChild(li);
+  } else {
+    dlpResult.razoes.forEach(r => { const li = document.createElement('li'); li.textContent = r; ulDLP.appendChild(li); });
+  }
+  
+  const metasDLP = document.getElementById('dlp-metas');
+  if (dlpResult.cat !== 'pendente') {
+    const m = METAS_DLP[dlpResult.cat];
+    const ldl = metaTxt(m.ldl, false), nhdl = metaTxt(m.nhdl, false);
+    metasDLP.innerHTML = `<div class="ldl-target"><span class="ldl-target-label">Meta LDL-c</span><span class="ldl-target-value">${ldl}</span><span class="ldl-target-unit">${UNID_LIPIDIO}</span></div>`
+      + `<div class="meta-secondary">não-HDL ${nhdl} · redução ${m.red}</div>`;
+  } else {
+    metasDLP.innerHTML = '';
+  }
+  
+  const acDLPDiv = document.getElementById('dlp-acao');
+  if (dlpResult.cat !== 'pendente') {
+    const cond = CONDUTA_DLP[dlpResult.cat];
+    acDLPDiv.innerHTML = `<div class="action-card"><div class="action-title">${cond.titulo}</div><div class="action-med">${capMeds(cond.acao)}</div>${cond.nota ? `<div class="action-note">${cond.nota}</div>` : ''}</div>`;
+  } else {
+    acDLPDiv.innerHTML = '<p style="color:var(--ink-faint);font-size:13px">Aguardando dados.</p>';
+  }
+
+  // === Card DM2 ===
+  const dm2 = { dx: diagnosticarDM2(s), meta: metaHbA1c(s), cv: estratificarDM2CV(s) };
+  dm2.conduta = condutaDM2(s, dm2.dx, dm2.meta);
+  dm2.insulina = ((dm2.conduta && dm2.conduta.etapa === 'insulina') || (s.dm2.meds || []).some(m => ['nph','aiap','regular','aiar'].includes(m.princ))) ? insulinaDM2(s) : null;
+  dm2.refs = encaminhamentoDM2(s);
+  dm2.cid = cidDM2(s, dm2.dx);
+  dm2.rastreio = rastrearDM2(s);
+  renderCardDM2(s, dm2);
+  const imcNote = document.getElementById('dm2-imc-note');
+  if (imcNote) imcNote.textContent = s.dm2.imc ? `IMC ${String(s.dm2.imc).replace('.', ',')} kg/m²` : '';
+
+  // === Outputs ===
+  document.getElementById('output-a').value = gerarA(s, pa, riscoHAS, dlpResult, decHAS, dm2);
+  document.getElementById('output-p').value = gerarPlano(s, pa, riscoHAS, decHAS, acaoHAS, dlpResult, dm2);
+  renderCIDs(cidsAtivos(s, pa, dlpResult, decHAS, dm2));
+  renderSummary(s, pa, riscoHAS, dlpResult, dm2);
+  renderInsumosTeler(s, dm2.conduta);
+  
+  // Nota derivada dos lipídios (Seção 05)
+  const ldNote = document.getElementById('lipid-derivado');
+  if (ldNote) {
+    const bits = [];
+    if (s.totalChol && s.hdl) bits.push(`não-HDL ${s.totalChol - s.hdl} mg/dL`);
+    if (s.ldl && s.ldl >= 190) bits.push('LDL ≥190 → critério direto de Alto (auto)');
+    else if (s.ldl160) bits.push('LDL 160-189 → reclassifica Baixo→Intermediário (auto)');
+    ldNote.textContent = bits.length ? bits.join(' · ')
+      : 'Informe o LDL-c: as reclassificações por LDL (160-189 e ≥190) passam a ser automáticas.';
+  }
+
+  // Sanity checks + explica
+  renderSanityChecks(s, avisosConduta(s, acaoHAS, dlpResult));
+  renderExplica(s, pa, riscoHAS, dlpResult);
+}
+
+// ============================================================
+// MEDICAÇÕES
+// ============================================================
+function renderMedChecklist() {
+  const list = document.getElementById('med-list');
+  if (!list) return;
+  let html = '';
+  MED_GRUPOS.forEach(([classe, rotulo]) => {
+    const itens = Object.entries(CATALOGO).filter(([,v]) => v.classe === classe);
+    if (!itens.length) return;
+    html += `<div class="med-group"><div class="med-group-title">${rotulo}</div>`;
+    itens.forEach(([k,v]) => {
+      html += `<label class="med-check" data-princ="${k}">`
+        + `<input type="checkbox" class="med-cb" data-princ="${k}" onchange="onMedToggle('${k}');recompute()">`
+        + `<span class="med-name">${v.nome} ${apresControl(k, v, APRES)} ${viaTags(v.via)}</span>`
+        + `<input type="number" class="med-dose" data-princ="${k}" min="0" step="0.5" placeholder="${v.mgComp ? 'cp/dia' : 'mg/dia'}" oninput="recompute()" disabled>`
+        + `</label>`;
+    });
+    html += `</div>`;
+  });
+  list.innerHTML = html;
+}
+function onMedToggle(k) {
+  const cb = document.querySelector(`.med-cb[data-princ="${k}"]`);
+  const dose = document.querySelector(`.med-dose[data-princ="${k}"]`);
+  if (!cb || !dose) return;
+  dose.disabled = !cb.checked;
+  const label = cb.closest('.med-check');
+  if (label) label.classList.toggle('on', cb.checked);
+  if (cb.checked) { if (!dose.value) { const c = CATALOGO[k]; dose.value = c.mgComp ? Math.max(1, Math.round(c.semanaInicio / c.mgComp)) : c.semanaInicio; } }
+  else dose.value = '';
+}
+function onEstatinaChange() {
+  const sel = document.querySelector('input[name="estatina"]:checked');
+  const wrap = document.getElementById('estatina-dose-wrap');
+  const dose = document.getElementById('estatina-dose');
+  const ativo = sel && sel.value;
+  if (wrap) wrap.style.display = ativo ? 'inline-flex' : 'none';
+  if (ativo && dose && !dose.value) dose.value = 40;
+  if (!ativo && dose) dose.value = '';
+}
+
+// ============================================================
+// UI HELPERS
+// ============================================================
+function toggleDM() {
+  // Seção DM2 sempre visível; só o estrato do idoso aparece com idade ≥60
+  const idade = +document.getElementById('age').value || 0;
+  const idosoWrap = document.getElementById('dm2-idoso-wrap');
+  if (idosoWrap) idosoWrap.classList.toggle('hidden', !(idade >= 60));
+}
+
+function atualizarRenal() {
+  const tfge = parseFloat(document.getElementById('egfr').value);
+  const rac = parseFloat(document.getElementById('rac').value);
+  document.querySelectorAll('.renal-cell.selected').forEach(c => c.classList.remove('selected'));
+  if (isNaN(tfge) || isNaN(rac)) return;
+  const g = tfge >= 90 ? '1' : tfge >= 60 ? '2' : tfge >= 45 ? '3a' : tfge >= 30 ? '3b' : '4';
+  const alb = rac < 30 ? '0' : rac < 300 ? '1' : '2';
+  const cell = document.querySelector(`.renal-cell[data-g="${g}"][data-alb="${alb}"]`);
+  if (cell) cell.classList.add('selected');
+}
+
+function resetForm() {
+  document.querySelectorAll('input[type="number"], input[type="text"]').forEach(i => i.value = '');
+  document.querySelectorAll('input[type="checkbox"]').forEach(i => i.checked = false);
+  document.querySelectorAll('input[type="radio"]').forEach(i => i.checked = false);
+  document.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
+  document.getElementById('smk-n').checked = true;
+  document.getElementById('est-no').checked = true;
+  document.getElementById('dm2-dx-cron').checked = true;
+  document.querySelectorAll('.renal-cell.selected').forEach(c => c.classList.remove('selected'));
+  document.querySelectorAll('.auto-ticked').forEach(c => c.classList.remove('auto-ticked'));
+  _autoTicked = { fragil:false };
+  renderMedChecklist();
+  renderMedsDM2();
+  onEstatinaChange();
+  toggleDM();
+  recompute();
+}
+
+function copyStr(str, msg) {
+  navigator.clipboard.writeText(str).then(() => showToast(msg)).catch(() => {
+    const ta = document.createElement('textarea'); ta.value = str; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta); showToast(msg);
+  });
+}
+
+// Mostrador de CID (para dar baixa no sistema). Chips clicáveis copiam o código.
+function renderCIDs(cids) {
+  const panel = document.getElementById('cid-panel');
+  const wrap = document.getElementById('cid-chips');
+  if (!panel || !wrap) return;
+  if (!cids || cids.length === 0) { panel.style.display = 'none'; wrap.innerHTML = ''; return; }
+  panel.style.display = 'block';
+  wrap.innerHTML = cids.map(c => {
+    const plain = c.code.replace(/\./g, ''); // copia sem ponto: E78.5 -> E785
+    return `<button class="cid-chip" onclick="copyStr('${plain}','CID ${plain} copiado')" title="Copiar ${plain}"><span class="cid-code">${c.code}</span><span class="cid-label">${c.label}</span></button>`;
+  }).join('');
+}
+
+function copiar(elementId, msg) {
+  const el = document.getElementById(elementId);
+  const text = (el.value !== undefined ? el.value : el.textContent);
+  if (!text.trim()) { showToast('Preencha os dados primeiro'); return; }
+  navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => {
+    const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta); showToast(msg);
+  });
+}
+
+function copiarTudo() {
+  const a = document.getElementById('output-a').value;
+  const p = document.getElementById('output-p').value;
+  let combinado = '';
+  if (a && a.trim()) combinado += '#A\n' + a + '\n\n';
+  if (p && p.trim()) combinado += '#P\n' + p;
+  if (!combinado.trim()) { showToast('Preencha os dados primeiro'); return; }
+  copyStr(combinado.trim(), 'Copiado #A + #P');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('visible');
+  setTimeout(() => t.classList.remove('visible'), 2200);
+}
+
+// ============================================================
+// ENTER avança para próximo campo
+// ============================================================
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter') return;
+  if (e.target.tagName === 'TEXTAREA') return; // textarea quer Enter literal
+  if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'SELECT') return;
+  if (e.target.type === 'checkbox' || e.target.type === 'radio') return;
+  e.preventDefault();
+  const focaveis = Array.from(document.querySelectorAll('input[type="number"], input[type="text"], select'))
+                       .filter(el => el.offsetParent !== null); // visíveis
+  const idx = focaveis.indexOf(e.target);
+  if (idx >= 0 && idx < focaveis.length - 1) focaveis[idx + 1].focus();
+});
+
+// init
+renderMedChecklist();
+renderMedsDM2();
+onEstatinaChange();
+recompute();
+</script>
+</body>
+</html>
