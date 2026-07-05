@@ -427,6 +427,18 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-
 <div class="wrapper">
   <main class="main-col">
 
+    <!-- SEÇÃO — IMPORTAR (bloco da skill rcv-mfc) -->
+    <section class="section no-print" id="import-section">
+      <h2 class="section-title">Importar do <em>Claude</em> <span class="tag tag-both">rcv-mfc</span></h2>
+      <p class="section-desc">Cole o bloco gerado pela skill <strong>rcv-mfc</strong> e preencha os campos de uma vez. <strong>Sobrescreve</strong> todos os dados atuais.</p>
+      <textarea class="output-pre output-edit" id="import-text" rows="6" spellcheck="false" placeholder="RCV1&#10;idade=58; sexo=H; pas=148; pad=92; tabagismo=0&#10;ct=200; hdl=45; ldl=130; tg=150; gj=110; hba1c=6,4; tfg=85; rac=12&#10;anti_has=losart:1, hctz:1&#10;estatina=atorva:20&#10;eventos=iam; agrav=esteatose, sindrome-met"></textarea>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:8px">
+        <button class="btn-copy" onclick="applyRcvPayload()">Preencher campos</button>
+        <button class="btn-add no-print" onclick="document.getElementById('import-text').value='';document.getElementById('import-report').textContent='';">Limpar caixa</button>
+      </div>
+      <div class="lab-note" id="import-report" style="margin-top:8px"></div>
+    </section>
+
     <!-- SEÇÃO — PACIENTE E EXAMES -->
     <section class="section">
       <h2 class="section-title">Dados do <em>paciente</em> <span class="tag tag-both">HAS · DSLP · DM2</span></h2>
@@ -2672,6 +2684,159 @@ document.addEventListener('keydown', (e) => {
   const idx = focaveis.indexOf(e.target);
   if (idx >= 0 && idx < focaveis.length - 1) focaveis[idx + 1].focus();
 });
+
+// ============================================================
+// IMPORTAÇÃO — bloco compacto da skill rcv-mfc → campos da ferramenta
+// Formato: pares chave=valor separados por ";" ou quebra de linha.
+// Tokens sem "=" são ignorados (permite comentários/cabeçalho livre).
+// Chaves internas da ferramenta; o LLM da skill faz o mapeamento clínico.
+// ============================================================
+// escalares numéricos: chave do bloco -> id do input
+const RCV_NUMS = {
+  idade:'age', pas:'sbp', pad:'dbp', ct:'tc', hdl:'hdl', ldl:'ldl', tg:'tg',
+  gj:'dm2-glic-jejum', hba1c:'dm2-hba1c', tfg:'egfr', rac:'rac',
+  peso:'dm2-peso', altura:'dm2-altura'
+};
+// flags simples (checkbox por id): chave do bloco -> id
+const RCV_FLAGS = {
+  loa:'cond-loa', icfer:'esp-icfer', dac:'esp-dac', fragil:'esp-fragil',
+  dm2_conhecido:'dm2-conhecido', dm2_sint_agudo:'dm2-sint-agudo',
+  dm2_distorce:'dm2-distorce', glicosimetro:'dm2-tem-glicosimetro'
+};
+// grupos de checkboxes (multivalor): chave -> { seletores, chaves válidas }
+// só chaves não-derivadas (as espelhadas/disabled são preenchidas pela própria ferramenta)
+const RCV_CHECKS = {
+  eventos:      { sels:['.evento-maior','.dcva-heavy'], keys:['sca','iam','avc','dap','obstr50','revasc','cac300'] },
+  alto_direto:  { sels:['.alto-direto'], keys:['placa-carot','cac100','angiotc','aaa','lpa180'] },
+  cond_ar:      { sels:['.cond-ar'], keys:['hcf','revasc-prev','ldl100','agudo2a'] },
+  agrav:        { sels:['.agrav'], keys:['hf-dcv','esteatose','sindrome-met','ar','psor','les','dii','hiv','tx','menarca','gest','parto-prem','rciu','abortos','menopausa','lpa50','pcr'] },
+  ear:          { sels:['.ear'], keys:['dur10','nac-inc','retino-leve','cac10-300'] },
+  emar:         { sels:['.emar'], keys:['dm1-20','estenose50','nac-inst','retino-mod-sev'] },
+  dm2_compl:    { sels:['.dm2-compl'], keys:['renal','oftalmica','neuro','circ'] },
+  dm2_sintomas: { sels:['.dm2-sintoma'], keys:['poliuria','polidipsia','perda','polifagia'] }
+};
+const RCV_SELECTS = { dm2_idoso:['saudavel','comprometido','muito'], nph_esquema:['1x','2x'] };
+const RCV_ESTATINA = { sinva:'sinva', sinvastatina:'sinva', atorva:'atorva', atorvastatina:'atorva' };
+// lookup case-insensitive princípio->chave real do catálogo
+const RCV_ANTIHAS = {}; Object.keys(CATALOGO).forEach(k => RCV_ANTIHAS[k.toLowerCase()] = k);
+const RCV_DM2MEDS = {}; Object.keys(CATALOGO_DM2).forEach(k => RCV_DM2MEDS[k.toLowerCase()] = k);
+
+function rcvNum(v) {
+  if (v == null) return null;
+  const n = parseFloat(String(v).trim().replace(',', '.'));
+  return isNaN(n) ? null : n;
+}
+function rcvBool(v) {
+  const t = String(v).trim().toLowerCase();
+  if (['1','sim','s','true','yes','y'].includes(t)) return true;
+  if (['0','nao','não','n','false','no'].includes(t)) return false;
+  return null;
+}
+function rcvMedItems(val, lookup, unknown) {
+  return String(val).split(',').map(s => s.trim()).filter(Boolean).map(item => {
+    const m = item.match(/^([\wçãéíáâêô]+)(?::\s*([\d.,]+))?(?:@\s*([\d.,]+))?$/i);
+    if (!m) { unknown.push(item); return null; }
+    const princ = lookup[m[1].toLowerCase()];
+    if (!princ) { unknown.push(item); return null; }
+    return { princ, dose: rcvNum(m[2]), mg: rcvNum(m[3]) };
+  }).filter(Boolean);
+}
+
+// Parser puro (sem DOM) — testável isoladamente.
+function parseRcvPayload(text) {
+  const out = { nums:{}, sex:null, smoker:null, dm2Tempo:null, selects:{}, flags:{},
+                checks:{}, antiHas:[], dm2meds:[], estatina:null, unknown:[], warnings:[] };
+  if (!text) return out;
+  const tokens = String(text).split(/[\n;]+/).map(t => t.trim()).filter(Boolean);
+  for (const tok of tokens) {
+    const eq = tok.indexOf('=');
+    if (eq < 0) continue; // sem "=" → texto livre/comentário
+    const key = tok.slice(0, eq).trim().toLowerCase().replace(/-/g, '_');
+    const val = tok.slice(eq + 1).trim();
+    if (val === '') continue;
+    if (key === 'pa') { // atalho PA: "148x92" ou "148/92"
+      const p = val.split(/[x\/]/i); const s = rcvNum(p[0]), d = rcvNum(p[1]);
+      if (s != null) out.nums.sbp = s; if (d != null) out.nums.dbp = d;
+      continue;
+    }
+    if (RCV_NUMS[key]) { const n = rcvNum(val); if (n != null) out.nums[RCV_NUMS[key]] = n; else out.warnings.push(`valor não numérico: ${tok}`); continue; }
+    if (key === 'sexo') { const t = val.trim().toUpperCase(); out.sex = (t[0] === 'H' || t.startsWith('MASC') || t.startsWith('HOM')) ? 'H' : (t[0] === 'M' || t.startsWith('FEM') || t.startsWith('MUL')) ? 'M' : (out.warnings.push(`sexo inválido: ${tok}`), null); continue; }
+    if (key === 'tabagismo') { const b = rcvBool(val); if (b != null) out.smoker = b; continue; }
+    if (key === 'dm2_tempo') { const t = val.toLowerCase(); out.dm2Tempo = t.startsWith('nov') ? 'novo' : t.startsWith('cron') ? 'cronico' : null; if (!out.dm2Tempo) out.warnings.push(`dm2_tempo inválido: ${tok}`); continue; }
+    if (RCV_SELECTS[key]) { const t = val.toLowerCase(); out.selects[key] = RCV_SELECTS[key].includes(t) ? t : (out.warnings.push(`${key} inválido: ${tok}`), null); if (out.selects[key] == null) delete out.selects[key]; continue; }
+    if (RCV_FLAGS[key]) { const b = rcvBool(val); if (b != null) out.flags[key] = b; continue; }
+    if (RCV_CHECKS[key]) {
+      const allow = RCV_CHECKS[key].keys;
+      const vals = val.split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+      const good = [], bad = [];
+      vals.forEach(v => (allow.includes(v) ? good : bad).push(v));
+      if (good.length) out.checks[key] = (out.checks[key] || []).concat(good);
+      bad.forEach(b => out.unknown.push(`${key}:${b}`));
+      continue;
+    }
+    if (key === 'anti_has') { out.antiHas = out.antiHas.concat(rcvMedItems(val, RCV_ANTIHAS, out.unknown)); continue; }
+    if (key === 'dm2_meds') { out.dm2meds = out.dm2meds.concat(rcvMedItems(val, RCV_DM2MEDS, out.unknown)); continue; }
+    if (key === 'estatina') {
+      const m = val.match(/^([a-zçã]+)(?::\s*([\d.,]+))?$/i);
+      const ag = m && RCV_ESTATINA[m[1].toLowerCase()];
+      if (ag) out.estatina = { agente: ag, dose: m[2] ? rcvNum(m[2]) : null };
+      else out.unknown.push(tok);
+      continue;
+    }
+    out.unknown.push(key);
+  }
+  return out;
+}
+
+// Aplica o bloco ao formulário. Sobrescreve todos os campos (resetForm + preenche).
+function applyRcvPayload() {
+  const ta = document.getElementById('import-text');
+  const report = document.getElementById('import-report');
+  const p = parseRcvPayload(ta ? ta.value : '');
+  let n = 0;
+  resetForm(); // estado limpo → "sobrescrever tudo"
+  const setVal = (id, v) => { const el = document.getElementById(id); if (el) { el.value = v; n++; } };
+  // inputs type=number usam ponto como separador decimal (vírgula é rejeitada e zera o campo)
+  Object.entries(p.nums).forEach(([id, v]) => setVal(id, String(v)));
+  if (p.sex) { const el = document.getElementById(p.sex === 'H' ? 'sex-h' : 'sex-m'); if (el) { el.checked = true; n++; } }
+  if (p.smoker != null) { const el = document.getElementById(p.smoker ? 'smk-y' : 'smk-n'); if (el) { el.checked = true; n++; } }
+  if (p.dm2Tempo) { const el = document.getElementById(p.dm2Tempo === 'novo' ? 'dm2-dx-novo' : 'dm2-dx-cron'); if (el) { el.checked = true; n++; } }
+  Object.entries(p.selects).forEach(([k, v]) => { const id = k === 'dm2_idoso' ? 'dm2-idoso' : 'dm2-nph-esquema'; const el = document.getElementById(id); if (el) { el.value = v; n++; } });
+  Object.entries(p.flags).forEach(([k, v]) => { const el = document.getElementById(RCV_FLAGS[k]); if (el && !el.disabled) { el.checked = v; if (v) n++; } });
+  Object.entries(p.checks).forEach(([k, vals]) => {
+    const sels = RCV_CHECKS[k].sels;
+    vals.forEach(dk => {
+      const sel = sels.map(s => `${s}[data-key="${dk}"]`).join(',');
+      const el = document.querySelector(sel);
+      if (el && !el.disabled) { el.checked = true; n++; }
+    });
+  });
+  p.antiHas.forEach(({ princ, dose, mg }) => {
+    const cb = document.querySelector(`.med-cb[data-princ="${princ}"]`); if (!cb) return;
+    cb.checked = true; onMedToggle(princ); n++;
+    if (mg != null) { const ap = document.querySelector(`.med-apres[data-princ="${princ}"]`); if (ap) ap.value = mg; }
+    if (dose != null) { const d = document.querySelector(`.med-dose[data-princ="${princ}"]`); if (d) d.value = dose; }
+  });
+  p.dm2meds.forEach(({ princ, dose, mg }) => {
+    const cb = document.querySelector(`.dm2-med-cb[data-princ="${princ}"]`); if (!cb) return;
+    cb.checked = true; onMedDM2Toggle(princ); n++;
+    if (mg != null) { const ap = document.querySelector(`.med-apres[data-princ="${princ}"]`); if (ap) ap.value = mg; }
+    if (dose != null) { const d = document.querySelector(`.dm2-med-dose[data-princ="${princ}"]`); if (d) d.value = dose; }
+  });
+  if (p.estatina) {
+    const el = document.getElementById(p.estatina.agente === 'atorva' ? 'est-atorva' : 'est-sinva');
+    if (el) { el.checked = true; onEstatinaChange(); n++; if (p.estatina.dose != null) { const d = document.getElementById('estatina-dose'); if (d) d.value = p.estatina.dose; } }
+  }
+  onEstatinaChange(); toggleDM(); atualizarRenal(); recompute();
+  if (report) {
+    const ign = [...new Set(p.unknown)];
+    report.innerHTML = `<strong>${n}</strong> campo(s) preenchido(s).`
+      + (ign.length ? ` <span style="color:#b23">${ign.length} ignorado(s):</span> ${ign.join(', ')}` : '')
+      + (p.warnings.length ? `<br><span style="color:#b23">Avisos:</span> ${p.warnings.join('; ')}` : '');
+  }
+  showToast(`Importado: ${n} campo(s)${p.unknown.length ? ' · ' + [...new Set(p.unknown)].length + ' ignorado(s)' : ''}`);
+  return p;
+}
 
 // init
 renderMedChecklist();
